@@ -5,10 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#fffafa">
-<title>Happy Birthday Karishma ❤️</title>
+<title>For Karishma ❤️</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:wght@300;400;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:wght@300;400;500;700&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -16,11 +15,11 @@
 
 <style>
 :root {
-  --dark: #321421;
   --pink: #d77d9a;
-  --light-pink: #f5dce5;
-  --cream: #fffafa;
+  --dark-pink: #a94c70;
+  --dark: #57263f;
   --muted: #896b7b;
+  --white: #fffafa;
 }
 
 * {
@@ -33,50 +32,41 @@
 html { scroll-behavior: auto; }
 
 body {
-  font-family: 'DM Sans', sans-serif;
   background: #10090e;
   color: white;
+  font-family: 'DM Sans', sans-serif;
   overflow-x: hidden;
 }
 
-button { font-family: inherit; cursor: pointer; }
 img { max-width: 100%; display: block; }
-
-::selection {
-  background: #f5a9bd;
-  color: #321421;
-}
-
-/* LOADER */
+button { font-family: inherit; cursor: pointer; }
 
 #loader {
   position: fixed;
   inset: 0;
-  background: #10090e;
   z-index: 9999;
+  background: #10090e;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   flex-direction: column;
   gap: 18px;
 }
 
 .loader-heart {
   font-size: 48px;
-  animation: heartbeat 1s infinite;
+  animation: beat 1s infinite;
 }
 
 #loader p {
-  color: #f5a9bd;
   font-size: 10px;
   letter-spacing: 5px;
+  color: #f5a9bd;
 }
 
-@keyframes heartbeat {
+@keyframes beat {
   50% { transform: scale(1.3); }
 }
-
-/* BACKGROUND EFFECTS */
 
 #particles {
   position: fixed;
@@ -101,43 +91,33 @@ nav {
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 100;
+  padding: 20px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 22px 7%;
-  transition: .4s;
+  z-index: 100;
 }
 
 .logo {
   font-family: 'Great Vibes', cursive;
-  font-size: 32px;
   color: #e9a3ba;
-}
-
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  color: #d9b9c7;
-  font-size: 10px;
-  letter-spacing: 2px;
+  font-size: 32px;
 }
 
 .music-btn {
-  border: 1px solid #b76b87;
-  padding: 11px 17px;
-  border-radius: 30px;
   background: transparent;
+  border: 1px solid #b76b87;
+  border-radius: 30px;
+  padding: 11px 17px;
   color: #f5b2c8;
   font-size: 10px;
+  letter-spacing: 1px;
 }
 
-/* GENERAL SECTIONS */
-
 section {
-  position: relative;
   min-height: 100vh;
+  width: 100%;
+  position: relative;
   padding: 110px 8%;
   display: flex;
   flex-direction: column;
@@ -152,20 +132,14 @@ section {
   margin-bottom: 30px;
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(65px);
-}
-
-/* PAGE 1 - WELCOME */
+/* WELCOME PAGE */
 
 .hero {
   min-height: 100vh;
-  text-align: center;
   align-items: center;
+  text-align: center;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 55%, #552037 0%, #24101d 35%, #10090e 75%);
+  background: radial-gradient(ellipse at center, #552037 0%, #24101d 40%, #10090e 80%);
 }
 
 .hero::before {
@@ -173,32 +147,28 @@ section {
   position: absolute;
   width: 500px;
   height: 500px;
-  border-radius: 50%;
   border: 1px solid #eaa1b322;
+  border-radius: 50%;
   box-shadow: 0 0 100px #c54c7530;
   animation: pulse 5s infinite alternate;
 }
 
 @keyframes pulse {
-  to {
-    transform: scale(1.4);
-    opacity: .2;
-  }
+  to { transform: scale(1.4); opacity: .2; }
 }
 
 .eyebrow {
-  position: relative;
   z-index: 3;
   color: #f5a9bd;
   font-size: 11px;
-  letter-spacing: 6px;
+  letter-spacing: 5px;
 }
 
 .hero-photo-wrapper {
   position: relative;
   z-index: 3;
-  width: 190px;
-  height: 190px;
+  width: 185px;
+  height: 185px;
   margin: 30px 0 15px;
   opacity: 0;
   transform: scale(.7);
@@ -207,8 +177,8 @@ section {
 .hero-photo {
   width: 100%;
   height: 100%;
-  object-fit: cover;
   border-radius: 50%;
+  object-fit: cover;
   padding: 6px;
   border: 2px solid #f5a9bd;
   box-shadow: 0 0 25px #ff85b688, 0 0 65px #ff85b644;
@@ -220,41 +190,28 @@ section {
   inset: -12px;
   border: 1px solid #f5a9bd77;
   border-radius: 50%;
-  animation: rotateRing 12s linear infinite;
+  animation: rotate 12s linear infinite;
 }
 
-.hero-photo-wrapper::after {
-  content: "♥";
-  position: absolute;
-  right: 0;
-  bottom: 10px;
-  color: white;
-  font-size: 30px;
-  filter: drop-shadow(0 0 10px #ff8bb8);
-}
-
-@keyframes rotateRing {
-  to { transform: rotate(360deg); }
-}
+@keyframes rotate { to { transform: rotate(360deg); } }
 
 .hero h1 {
-  position: relative;
   z-index: 3;
+  position: relative;
   font-family: 'Playfair Display', serif;
-  font-size: clamp(55px, 11vw, 125px);
-  line-height: .95;
+  font-size: clamp(55px, 11vw, 120px);
   font-weight: 400;
+  line-height: 1;
   margin: 25px 0;
 }
 
 .hero h1 span {
   display: block;
-  color: #f5a9bd;
   font-style: italic;
+  color: #f5a9bd;
 }
 
 .hero-sub {
-  position: relative;
   z-index: 3;
   color: #d7bdc7;
   font-size: 14px;
@@ -262,7 +219,6 @@ section {
 }
 
 .enter-btn {
-  position: relative;
   z-index: 3;
   margin-top: 35px;
   padding: 17px 35px;
@@ -270,8 +226,8 @@ section {
   border-radius: 50px;
   background: transparent;
   color: white;
-  letter-spacing: 2px;
   font-size: 11px;
+  letter-spacing: 2px;
   transition: .4s;
 }
 
@@ -296,175 +252,200 @@ section {
   height: 35px;
   background: #f5a9bd;
   margin: 12px auto 0;
-  animation: scrollline 1.5s infinite;
+  animation: lineMove 1.5s infinite;
 }
 
-@keyframes scrollline {
+@keyframes lineMove {
   from { transform: scaleY(0); transform-origin: top; }
   to { transform: scaleY(1); transform-origin: top; }
 }
 
-/* EDITORIAL POETRY PAGES */
+/* CINEMATIC POETRY SECTIONS */
 
-.poetry-section {
+.love-story {
   min-height: 100vh;
   background: #fffdfd;
-  color: #57263f;
+  color: var(--dark);
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 9%;
-  padding: 75px 7%;
+  padding: 90px 7%;
   overflow: hidden;
 }
 
-.poetry-section.second {
+.story-two {
   background: #fffafa;
 }
 
-.poetry-photo {
+.story-image {
   position: relative;
   width: 100%;
-  max-width: 650px;
-  height: 740px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  max-width: 620px;
+  height: 700px;
+  margin: auto;
 }
 
-.poetry-photo-frame {
+.story-image-frame {
   position: relative;
   z-index: 2;
   width: 100%;
   height: 100%;
   padding: 13px;
   background: white;
-  box-shadow: 0 25px 65px #52243d22;
-  transform: rotate(-3deg);
+  box-shadow: 0 25px 75px #52243d20;
   border-radius: 5px;
-  transition: transform .8s ease;
+  overflow: hidden;
 }
 
-.poetry-photo-frame:hover {
-  transform: rotate(0deg) scale(1.02);
-}
-
-.poetry-photo-frame img {
+.story-image-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1.12);
+  transition: transform 1.2s ease;
 }
 
-.photo-back {
+.story-image-frame:hover img {
+  transform: scale(1.04);
+}
+
+.image-left .story-image-frame {
+  transform: rotate(-3deg);
+}
+
+.image-right .story-image-frame {
+  transform: rotate(3deg);
+}
+
+.story-image-back {
   position: absolute;
-  inset: 25px -22px -15px 22px;
+  inset: 25px -20px -18px 20px;
   border: 1px solid #e5b3c2;
   border-radius: 7px;
   transform: rotate(4deg);
 }
 
-.poetry-content {
+.image-right .story-image-back {
+  transform: rotate(-4deg);
+}
+
+.story-content {
   position: relative;
   z-index: 3;
   max-width: 650px;
-  padding: 30px 0;
 }
 
-.poetry-small-title {
+.story-kicker {
   font-family: 'Great Vibes', cursive;
-  font-size: clamp(34px, 3.5vw, 48px);
+  font-size: clamp(32px, 3.5vw, 48px);
   color: #ce7895;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
-.poetry-content h2 {
+.story-heading {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(45px, 5vw, 76px);
+  font-size: clamp(42px, 5vw, 70px);
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.15;
   color: #57263f;
   margin-bottom: 28px;
 }
 
-.poetry-content p {
-  color: #896b7b;
-  font-size: 18px;
-  line-height: 2;
-  max-width: 600px;
-}
-
-.poetry-quote {
-  margin-top: 35px;
-  font-family: 'Playfair Display', serif;
+.story-heading span {
+  display: block;
   font-style: italic;
-  font-size: clamp(20px, 2.2vw, 30px);
-  line-height: 1.5;
   color: #a94c70;
 }
 
-.decor-heart {
+.story-description {
+  font-size: 16px;
+  line-height: 2;
+  color: #896b7b;
+  max-width: 590px;
+}
+
+.story-quote {
+  margin-top: 32px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-style: italic;
+  line-height: 1.6;
+  color: #a94c70;
+}
+
+.story-signature {
+  margin-top: 32px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 29px;
+  color: #ce7895;
+}
+
+/* HINDI SHAYARI */
+
+.hindi-quote {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: clamp(21px, 2.3vw, 29px);
+  font-weight: 500;
+  line-height: 2;
+  color: #a94c70;
+  margin-top: 30px;
+}
+
+.hindi-quote span {
+  display: block;
+}
+
+/* FLOATING DECORATIONS */
+
+.floating-heart {
   position: absolute;
-  z-index: 3;
-  color: #f18caf;
-  font-size: 28px;
-  animation: heartFloat 3s ease-in-out infinite;
+  z-index: 4;
+  color: #ed91b0;
+  animation: floatingHeart 3s ease-in-out infinite;
 }
 
-.heart-one {
+.heart-a {
   top: 10%;
-  right: -35px;
+  right: -30px;
+  font-size: 30px;
 }
 
-.heart-two {
-  bottom: 20%;
-  left: -30px;
+.heart-b {
+  left: -35px;
+  top: 50%;
+  font-size: 35px;
   animation-delay: 1s;
 }
 
-.heart-three {
-  top: 45%;
-  right: -60px;
-  font-size: 22px;
-  animation-delay: 1.5s;
+.heart-c {
+  bottom: 15%;
+  right: -20px;
+  font-size: 24px;
+  animation-delay: 1.7s;
 }
 
-.decor-star {
+.floating-star {
   position: absolute;
-  right: 10%;
-  bottom: -20px;
+  z-index: 4;
+  bottom: -30px;
+  left: 45%;
+  font-size: 27px;
   color: #d8ad75;
-  font-size: 25px;
+  animation: starGlow 2s infinite alternate;
 }
 
-@keyframes heartFloat {
-  50% {
-    transform: translateY(-15px) rotate(12deg);
-  }
+@keyframes floatingHeart {
+  0%,100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-18px) rotate(12deg); }
 }
 
-/* POETRY PAGE 2 - IMAGE ON RIGHT */
-
-.poetry-section.second {
-  grid-template-columns: 1fr 1fr;
+@keyframes starGlow {
+  from { opacity: .4; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1.2) rotate(45deg); }
 }
 
-.poetry-section.second .poetry-photo {
-  order: 2;
-}
-
-.poetry-section.second .poetry-content {
-  order: 1;
-}
-
-.poetry-section.second .poetry-photo-frame {
-  transform: rotate(3deg);
-}
-
-.poetry-section.second .photo-back {
-  transform: rotate(-4deg);
-}
-
-/* INTRO MESSAGE */
+/* INTRO */
 
 .intro {
   text-align: center;
@@ -480,16 +461,14 @@ section {
   max-width: 950px;
 }
 
-.intro h2 em {
-  color: #f5a9bd;
-}
+.intro h2 em { color: #f5a9bd; }
 
 .intro p {
-  max-width: 530px;
-  line-height: 2;
+  max-width: 550px;
   color: #bda9b1;
   margin-top: 35px;
   font-size: 14px;
+  line-height: 2.1;
 }
 
 /* GALLERY */
@@ -503,48 +482,36 @@ section {
   font-family: 'Playfair Display', serif;
   font-size: clamp(45px, 7vw, 90px);
   font-weight: 400;
-  margin-bottom: 60px;
+  margin-bottom: 55px;
 }
 
-.gallery-title em {
-  color: #f5a9bd;
-}
+.gallery-title em { color: #f5a9bd; }
 
 .gallery-photos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
-  align-items: center;
 }
 
 .photo {
   position: relative;
-  overflow: hidden;
   height: 420px;
+  overflow: hidden;
   border-radius: 8px;
   background: #321925;
 }
 
-.photo:nth-child(3n+2) {
-  margin-top: 45px;
-}
-
-.photo:nth-child(3n) {
-  margin-top: -20px;
-}
+.photo:nth-child(3n+2) { margin-top: 45px; }
+.photo:nth-child(3n) { margin-top: -20px; }
 
 .photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 1.2s ease, filter 1s ease;
-  filter: saturate(.8);
+  transition: transform 1s ease;
 }
 
-.photo:hover img {
-  transform: scale(1.12);
-  filter: saturate(1.2);
-}
+.photo:hover img { transform: scale(1.1); }
 
 .photo-caption {
   position: absolute;
@@ -554,10 +521,10 @@ section {
   padding: 35px 20px 20px;
   background: linear-gradient(transparent, #10090edb);
   font-family: 'Playfair Display', serif;
-  font-size: 20px;
+  font-size: 19px;
 }
 
-/* SPECIAL MESSAGE */
+/* MESSAGE */
 
 .memories {
   background: #21101a;
@@ -571,9 +538,7 @@ section {
   font-weight: 400;
 }
 
-.memories h2 em {
-  color: #f5a9bd;
-}
+.memories h2 em { color: #f5a9bd; }
 
 .memory-text {
   margin-top: 40px;
@@ -585,9 +550,9 @@ section {
 
 .memory-number {
   font-family: 'Playfair Display', serif;
-  font-size: 150px;
-  color: #f5a9bd18;
-  margin-top: 40px;
+  font-size: 130px;
+  color: #f5a9bd25;
+  margin-top: 35px;
 }
 
 /* LETTER */
@@ -599,9 +564,7 @@ section {
   align-items: center;
 }
 
-.letter .small-label {
-  color: #a33a5c;
-}
+.letter .small-label { color: #a33a5c; }
 
 .letter h2 {
   font-family: 'Playfair Display', serif;
@@ -612,7 +575,7 @@ section {
 .letter-card {
   max-width: 730px;
   width: 100%;
-  margin-top: 50px;
+  margin-top: 45px;
   padding: 55px;
   background: #fff9f7;
   box-shadow: 0 20px 80px #3d13251b;
@@ -623,16 +586,16 @@ section {
   font-size: 19px;
 }
 
-.letter-card .signature {
+.signature {
   display: block;
   text-align: right;
   color: #a33a5c;
-  margin-top: 35px;
+  margin-top: 30px;
   font-style: italic;
-  font-size: 23px;
+  font-size: 24px;
 }
 
-/* GIFT SURPRISE */
+/* GIFT */
 
 .gift-section {
   background: radial-gradient(circle at center, #54213b 0%, #160b13 65%);
@@ -668,20 +631,13 @@ section {
   z-index: 3;
   font-size: 125px;
   cursor: pointer;
-  animation: giftfloat 2s ease-in-out infinite;
+  animation: giftFloat 2s ease-in-out infinite;
   filter: drop-shadow(0 0 30px #ff75a5aa);
-  transition: .4s;
   user-select: none;
 }
 
-.gift:hover {
-  transform: scale(1.15);
-}
-
-.gift:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 8px;
-  border-radius: 10px;
+@keyframes giftFloat {
+  50% { transform: translateY(-20px) rotate(5deg); }
 }
 
 .gift-glow {
@@ -691,20 +647,12 @@ section {
   background: #ff4d9430;
   filter: blur(50px);
   border-radius: 50%;
-  animation: pulse 2s infinite alternate;
-}
-
-@keyframes giftfloat {
-  50% {
-    transform: translateY(-20px) rotate(5deg);
-  }
 }
 
 .gift-instruction {
   color: #f5a9bd;
   font-size: 11px;
   letter-spacing: 3px;
-  line-height: 1.8;
 }
 
 .surprise-photo {
@@ -720,14 +668,13 @@ section {
   padding: 12px;
   background: #fff0f4;
   border-radius: 5px;
-  box-shadow: 0 0 60px #ff6caa55, 0 20px 70px #00000080;
+  box-shadow: 0 0 60px #ff6caa55, 0 20px 70px #0008;
 }
 
 .photo-frame img {
   width: 100%;
   max-height: 530px;
   object-fit: contain;
-  border-radius: 3px;
 }
 
 .surprise-photo h3 {
@@ -744,7 +691,7 @@ section {
   margin-top: 15px;
 }
 
-/* SURPRISE HEARTS */
+/* HEART EXPLOSION */
 
 .surprise-heart {
   position: fixed;
@@ -755,15 +702,9 @@ section {
 }
 
 @keyframes surpriseHeart {
-  0% {
-    transform: translateY(0) scale(.3) rotate(0deg);
-    opacity: 0;
-  }
+  0% { transform: translateY(0) scale(.3); opacity: 0; }
   15% { opacity: 1; }
-  100% {
-    transform: translateY(-110vh) scale(1.8) rotate(360deg);
-    opacity: 0;
-  }
+  100% { transform: translateY(-110vh) scale(1.8) rotate(360deg); opacity: 0; }
 }
 
 /* FINAL */
@@ -778,7 +719,7 @@ section {
   font-family: 'Playfair Display', serif;
   font-size: clamp(50px, 12vw, 145px);
   font-weight: 400;
-  line-height: 1;
+  line-height: 1.1;
 }
 
 .final h2 em {
@@ -787,7 +728,7 @@ section {
 }
 
 .final p {
-  margin-top: 45px;
+  margin-top: 40px;
   color: #e0c2ce;
   letter-spacing: 2px;
   font-size: 13px;
@@ -802,214 +743,124 @@ footer {
   letter-spacing: 3px;
 }
 
-/* TABLET */
+/* MOBILE AND TABLET */
 
 @media(max-width: 900px) {
-
-  section {
-    padding: 100px 5%;
-  }
-
-  .poetry-section {
-    gap: 5%;
-    padding: 80px 5%;
-  }
-
-  .poetry-photo {
-    height: 550px;
-  }
-
-  .poetry-content h2 {
-    font-size: 48px;
-  }
+  .love-story { gap: 5%; padding: 85px 5%; }
+  .story-image { height: 530px; }
+  .story-heading { font-size: 45px; }
 
   .gallery-photos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
 
-  .gallery-photos .photo,
-  .gallery-photos .photo:nth-child(n) {
+  .photo, .photo:nth-child(n) {
     height: 350px;
     margin-top: 0;
   }
-
 }
-
-/* MOBILE */
 
 @media(max-width: 600px) {
 
-  nav {
-    padding: 15px 5%;
-    gap: 8px;
-  }
+  nav { padding: 15px 5%; }
 
-  .logo {
-    font-size: 25px;
-    white-space: nowrap;
-  }
+  .logo { font-size: 26px; }
 
-  .nav-right {
-    gap: 8px;
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
+  .music-btn { padding: 10px 13px; }
 
-  .nav-right span {
-    display: none;
-  }
+  section { padding: 100px 6%; }
 
-  .music-btn {
-    padding: 11px 13px;
-    font-size: 10px;
-    white-space: nowrap;
-  }
+  .hero { padding: 110px 5% 80px; }
 
-  section {
-    min-height: 100svh;
-    padding: 100px 6%;
-  }
+  .hero::before { width: 280px; height: 280px; }
 
-  /* WELCOME */
-
-  .hero {
-    padding: 105px 5% 80px;
-  }
-
-  .hero::before {
-    width: 280px;
-    height: 280px;
-  }
-
-  .hero-photo-wrapper {
-    width: 145px;
-    height: 145px;
-    margin: 25px 0 10px;
-  }
+  .hero-photo-wrapper { width: 145px; height: 145px; }
 
   .hero h1 {
     font-size: clamp(46px, 12vw, 70px);
     line-height: 1.05;
-    margin: 20px 0;
   }
 
-  .eyebrow {
-    font-size: 9px;
-    letter-spacing: 3px;
-  }
+  .eyebrow { font-size: 9px; letter-spacing: 3px; }
 
   .hero-sub {
     font-size: 11px;
     line-height: 1.8;
-    max-width: 300px;
   }
 
-  .enter-btn {
-    padding: 16px 24px;
-    font-size: 10px;
-    margin-top: 30px;
-  }
+  .enter-btn { padding: 16px 24px; }
 
-  .scroll-indicator {
-    bottom: 20px;
-  }
+  /* POETRY MOBILE */
 
-  /* POETRY PAGES */
-
-  .poetry-section,
-  .poetry-section.second {
+  .love-story {
     grid-template-columns: 1fr;
     gap: 45px;
-    padding: 100px 8% 80px;
+    padding: 100px 8% 85px;
     text-align: center;
   }
 
-  .poetry-section .poetry-photo,
-  .poetry-section.second .poetry-photo {
+  .story-one .story-image,
+  .story-two .story-image {
     order: 1;
     width: 85%;
     max-width: 360px;
     height: 430px;
-    margin: 0 auto;
   }
 
-  .poetry-section .poetry-content,
-  .poetry-section.second .poetry-content {
+  .story-one .story-content,
+  .story-two .story-content {
     order: 2;
-    padding: 0;
   }
 
-  .poetry-photo-frame {
-    padding: 9px;
-  }
-
-  .photo-back {
-    inset: 15px -12px -12px 12px;
-  }
-
-  .heart-one {
-    right: -22px;
-  }
-
-  .heart-two {
-    left: -22px;
-  }
-
-  .heart-three {
-    right: -30px;
-  }
-
-  .poetry-small-title {
+  .story-kicker {
     font-size: 34px;
     margin-bottom: 20px;
   }
 
-  .poetry-content h2 {
-    font-size: clamp(40px, 11vw, 55px);
-    line-height: 1.15;
+  .story-heading {
+    font-size: clamp(39px, 10.5vw, 53px);
+    line-height: 1.17;
     margin-bottom: 22px;
   }
 
-  .poetry-content p {
+  .story-description {
     font-size: 14px;
     line-height: 1.9;
   }
 
-  .poetry-quote {
+  .story-quote, .hindi-quote {
     font-size: 22px;
+    line-height: 2;
     margin-top: 25px;
   }
 
+  .story-signature { font-size: 25px; }
+
+  .story-image-frame { padding: 9px; }
+
+  .story-image-back { inset: 15px -12px -12px 12px; }
+
+  .heart-a { right: -22px; }
+  .heart-b { left: -22px; }
+  .heart-c { right: -22px; }
+
   /* INTRO */
 
-  .small-label {
-    font-size: 9px;
-    letter-spacing: 3px;
-    margin-bottom: 25px;
-  }
-
-  .intro h2,
-  .memories h2 {
+  .intro h2, .memories h2 {
     font-size: clamp(38px, 10vw, 58px);
   }
 
-  .intro p,
-  .memory-text {
+  .intro p, .memory-text {
     font-size: 13px;
     line-height: 2;
   }
 
   /* GALLERY */
 
-  .gallery-section {
-    padding: 100px 5%;
-  }
-
   .gallery-title {
     font-size: clamp(38px, 10vw, 58px);
     margin-bottom: 35px;
-    line-height: 1.15;
   }
 
   .gallery-photos {
@@ -1017,12 +868,9 @@ footer {
     gap: 12px;
   }
 
-  .gallery-photos .photo,
-  .gallery-photos .photo:nth-child(n) {
-    width: 100%;
+  .photo, .photo:nth-child(n) {
     height: 260px;
     margin: 0;
-    border-radius: 7px;
   }
 
   .photo-caption {
@@ -1032,148 +880,61 @@ footer {
 
   /* LETTER */
 
-  .letter h2 {
-    font-size: 45px;
-  }
+  .letter h2 { font-size: 43px; }
 
   .letter-card {
     padding: 25px 20px;
-    margin-top: 30px;
     font-size: 15px;
     line-height: 2;
   }
 
-  .letter-card .signature {
-    font-size: 20px;
-  }
-
   /* GIFT */
 
-  .gift-section {
-    padding: 100px 6%;
-  }
-
-  .gift-section h2 {
-    font-size: clamp(36px, 9vw, 52px);
-    line-height: 1.2;
-  }
-
-  .surprise-subtitle {
-    font-size: 11px;
-    line-height: 1.8;
-  }
+  .gift-section h2 { font-size: 40px; }
 
   .gift-container {
     width: 180px;
     height: 180px;
-    margin: 35px 0 20px;
   }
 
-  .gift {
-    font-size: 105px;
-  }
+  .gift { font-size: 105px; }
 
   .gift-instruction {
     font-size: 9px;
     letter-spacing: 2px;
   }
 
-  .surprise-photo {
-    width: 100%;
-    max-width: 380px;
-    margin-top: 30px;
-  }
+  .photo-frame { padding: 8px; }
 
-  .photo-frame {
-    padding: 8px;
-  }
+  .photo-frame img { max-height: 60svh; }
 
-  .photo-frame img {
-    max-height: 60svh;
-    object-fit: contain;
-  }
-
-  .surprise-photo h3 {
-    font-size: 27px;
-    line-height: 1.3;
-  }
-
-  .surprise-photo p {
-    font-size: 13px;
-    line-height: 1.9;
-  }
+  .surprise-photo h3 { font-size: 27px; }
 
   /* FINAL */
 
-  .final h2 {
-    font-size: clamp(48px, 12vw, 75px);
-    line-height: 1.1;
-  }
+  .final h2 { font-size: clamp(48px, 12vw, 75px); }
 
-  .final p {
-    font-size: 10px;
-    line-height: 2;
-    letter-spacing: 1.5px;
-  }
+  .final p { font-size: 10px; line-height: 2; }
 
-  .memory-number {
-    font-size: 90px;
-  }
+  .memory-number { font-size: 90px; }
 
-  footer {
-    padding: 25px 10px;
-    font-size: 9px;
-    letter-spacing: 2px;
-  }
-
+  footer { font-size: 9px; }
 }
-
-/* VERY SMALL PHONES */
 
 @media(max-width: 380px) {
+  .gallery-photos { grid-template-columns: 1fr; }
+  .photo, .photo:nth-child(n) { height: 350px; }
 
-  .gallery-photos {
-    grid-template-columns: 1fr;
-  }
+  .story-one .story-image,
+  .story-two .story-image { height: 360px; }
 
-  .gallery-photos .photo,
-  .gallery-photos .photo:nth-child(n) {
-    height: 350px;
-  }
-
-  .hero h1 {
-    font-size: 45px;
-  }
-
-  .hero-photo-wrapper {
-    width: 125px;
-    height: 125px;
-  }
-
-  .poetry-section .poetry-photo,
-  .poetry-section.second .poetry-photo {
-    height: 360px;
-  }
-
-  .poetry-content h2 {
-    font-size: 39px;
-  }
-
-  .letter-card {
-    padding: 20px 16px;
-  }
-
+  .story-heading { font-size: 37px; }
 }
 
-/* REDUCED MOTION */
-
 @media(prefers-reduced-motion: reduce) {
-
-  .heart,
-  .surprise-heart {
+  .floating-heart, .floating-star, .surprise-heart {
     animation: none;
   }
-
 }
 </style>
 </head>
@@ -1194,11 +955,7 @@ footer {
 
 <nav>
   <div class="logo">For Karishma ♡</div>
-
-  <div class="nav-right">
-    <span>MADE WITH LOVE</span>
-    <button class="music-btn" id="musicBtn">♫ MUSIC OFF</button>
-  </div>
+  <button class="music-btn" id="musicBtn">♫ MUSIC OFF</button>
 </nav>
 
 <audio id="music" loop>
@@ -1214,7 +971,7 @@ footer {
   </div>
 
   <div class="hero-photo-wrapper" id="heroPhoto">
-    <img src="photo1.jpeg" class="hero-photo" alt="Karishma" fetchpriority="high">
+    <img src="photo1.jpeg" class="hero-photo" alt="Karishma">
   </div>
 
   <h1 class="hero-reveal">
@@ -1231,103 +988,123 @@ footer {
     ENTER YOUR LITTLE WORLD ♥
   </button>
 
-  <div class="scroll-indicator">
-    SCROLL TO EXPLORE
-  </div>
+  <div class="scroll-indicator">SCROLL TO EXPLORE</div>
 
 </section>
 
-<!-- PAGE 2: PHOTO6 POETRY -->
 
-<section class="poetry-section" id="poetry1">
+<!-- PAGE 2: PHOTO6 - FLOWER SHAYARI -->
 
-  <div class="poetry-photo reveal">
+<section class="love-story story-one" id="poetry1">
 
-    <div class="photo-back"></div>
+  <div class="story-image image-left">
 
-    <div class="poetry-photo-frame">
+    <div class="story-image-back"></div>
+
+    <div class="story-image-frame">
       <img src="photo6.jpeg" alt="Karishma smelling a flower" loading="lazy">
     </div>
 
-    <span class="decor-heart heart-one">♥</span>
-    <span class="decor-heart heart-two">♥</span>
-    <span class="decor-heart heart-three">♥</span>
-    <span class="decor-star">✦</span>
+    <span class="floating-heart heart-a">♥</span>
+    <span class="floating-heart heart-b">♡</span>
+    <span class="floating-heart heart-c">♥</span>
+    <span class="floating-star">✦</span>
 
   </div>
 
-  <div class="poetry-content reveal">
+  <div class="story-content">
 
-    <div class="poetry-small-title">
-      A little poetry
+    <div class="story-kicker">
+      Somewhere between beauty and magic
     </div>
 
-    <h2>
-      You make the world
-      <br>
-      feel softer.
+    <h2 class="story-heading">
+      You make even the simplest moments
+      <span>feel extraordinary.</span>
     </h2>
 
-    <p>
-      There's something about the way you notice
-      tiny beautiful things. I hope you always keep
-      that gentle magic in you.
+    <p class="story-description">
+      There's a beautiful kind of magic in the way
+      you see the world. The little things you notice,
+      the gentle way you smile, and the happiness you
+      find in moments others might miss.
+
+      I hope life always gives you a million reasons
+      to keep that beautiful smile.
     </p>
 
-    <div class="poetry-quote">
-      “Even the flowers seem to pause when you smile.”
+    <div class="hindi-quote">
+      <span>तेरी सादगी में भी एक अलग सी बात है,</span>
+      <span>जैसे हर फूल में छुपी कोई खूबसूरत सौगात है।</span>
+      <span>तू मुस्कुरा दे तो मौसम भी महक उठे,</span>
+      <span>तेरी हँसी के आगे हर खूबसूरती फीकी पड़ जाए।</span>
+    </div>
+
+    <div class="story-signature">
+      A little reminder for you ♡
     </div>
 
   </div>
 
 </section>
 
-<!-- PAGE 3: PHOTO8 POETRY -->
 
-<section class="poetry-section second" id="poetry2">
+<!-- PAGE 3: PHOTO8 - YOUR HINDI SHAYARI -->
 
-  <div class="poetry-photo reveal">
+<section class="love-story story-two" id="poetry2">
 
-    <div class="photo-back"></div>
+  <div class="story-content">
 
-    <div class="poetry-photo-frame">
-      <img src="photo8.jpeg" alt="Karishma surrounded by green leaves" loading="lazy">
+    <div class="story-kicker">
+      My favourite kind of beautiful
     </div>
 
-    <span class="decor-heart heart-one">♥</span>
-    <span class="decor-heart heart-two">♥</span>
-    <span class="decor-heart heart-three">♥</span>
-    <span class="decor-star">✦</span>
+    <h2 class="story-heading">
+      Happiness has a way of
+      <span>looking a lot like you.</span>
+    </h2>
+
+    <p class="story-description">
+      Some photographs capture a face, but some
+      capture a feeling.
+
+      This one feels like a quiet afternoon, a little
+      peace, and a moment that deserves to last forever.
+      There's something so effortlessly beautiful
+      about you, Karishma, something even the prettiest
+      words could never completely describe.
+    </p>
+
+    <div class="hindi-quote">
+      <span>फूल तो बहुत हैं इस गुलशन में मगर,</span>
+      <span>तुम्हारी मुस्कुराहट जैसा कोई गुलाब नहीं।</span>
+    </div>
+
+    <div class="story-signature">
+      My favourite view, always ♡
+    </div>
 
   </div>
 
-  <div class="poetry-content reveal">
+  <div class="story-image image-right">
 
-    <div class="poetry-small-title">
-      My favourite view
+    <div class="story-image-back"></div>
+
+    <div class="story-image-frame">
+      <img src="photo8.jpeg" alt="Karishma surrounded by greenery" loading="lazy">
     </div>
 
-    <h2>
-      Happiness looks a lot
-      <br>
-      like you.
-    </h2>
-
-    <p>
-      Some pictures don't need a pose or a perfect
-      moment. They just capture a little piece of
-      what makes you, you.
-    </p>
-
-    <div class="poetry-quote">
-      “If peace had a picture, I think it would look like this.”
-    </div>
+    <span class="floating-heart heart-a">♥</span>
+    <span class="floating-heart heart-b">♡</span>
+    <span class="floating-heart heart-c">♥</span>
+    <span class="floating-star">✦</span>
 
   </div>
 
 </section>
 
-<!-- PAGE 4: INTRO -->
+
+<!-- PAGE 4: SPECIAL INTRODUCTION -->
 
 <section class="intro">
 
@@ -1352,9 +1129,10 @@ footer {
 
 </section>
 
-<!-- PAGE 5: PHOTO GALLERY -->
 
-<section class="gallery-section" id="gallery">
+<!-- PAGE 5: GALLERY -->
+
+<section class="gallery-section">
 
   <div class="small-label reveal">
     02 — LITTLE MOMENTS
@@ -1440,7 +1218,8 @@ footer {
 
 </section>
 
-<!-- PAGE 6: SPECIAL MESSAGE -->
+
+<!-- PAGE 6: A REMINDER -->
 
 <section class="memories">
 
@@ -1471,7 +1250,8 @@ footer {
 
 </section>
 
-<!-- PAGE 7: BIRTHDAY LETTER -->
+
+<!-- PAGE 7: LETTER -->
 
 <section class="letter">
 
@@ -1514,7 +1294,8 @@ footer {
 
 </section>
 
-<!-- PAGE 8: SURPRISE GIFT -->
+
+<!-- PAGE 8: SECRET GIFT -->
 
 <section class="gift-section" id="surprise">
 
@@ -1530,10 +1311,10 @@ footer {
     A little surprise, made just for you.
   </p>
 
-  <div class="gift-container" id="giftContainer">
+  <div class="gift-container">
 
     <div class="gift" id="gift" role="button"
-      tabindex="0" aria-label="Open your birthday surprise">
+      tabindex="0" aria-label="Open birthday surprise">
       🎁
     </div>
 
@@ -1567,7 +1348,8 @@ footer {
 
 </section>
 
-<!-- PAGE 9: FINAL -->
+
+<!-- PAGE 9: FINALE -->
 
 <section class="final">
 
@@ -1584,7 +1366,7 @@ footer {
     MAY ALL YOUR WISHES FIND THEIR WAY TO YOU.
   </p>
 
-  <p class="reveal" style="margin-top:70px">
+  <p class="reveal">
     MADE WITH ALL MY HEART ♡
   </p>
 
@@ -1594,21 +1376,24 @@ footer {
   A LITTLE WEBSITE. A LOT OF LOVE. ♡
 </footer>
 
+
 <script>
 
-/* GSAP SETUP */
+/* GSAP */
 
 gsap.registerPlugin(ScrollTrigger);
 
+const isMobile = window.innerWidth <= 600;
 
-/* LOADER AND HERO ANIMATION */
 
-window.addEventListener('load', () => {
+/* LOADER */
+
+window.addEventListener("load", () => {
 
   gsap.to("#loader", {
     opacity: 0,
     duration: 1,
-    delay: .7,
+    delay: .5,
 
     onComplete: () => {
 
@@ -1631,7 +1416,6 @@ window.addEventListener('load', () => {
       });
 
     }
-
   });
 
 });
@@ -1649,9 +1433,9 @@ if (typeof Lenis !== "undefined") {
     smoothTouch: false
   });
 
-  lenis.on('scroll', ScrollTrigger.update);
+  lenis.on("scroll", ScrollTrigger.update);
 
-  gsap.ticker.add((time) => {
+  gsap.ticker.add(time => {
     lenis.raf(time * 1000);
   });
 
@@ -1660,21 +1444,18 @@ if (typeof Lenis !== "undefined") {
 }
 
 
-/* SCROLL REVEALS */
+/* NORMAL SECTION REVEALS */
 
-gsap.utils.toArray(".reveal").forEach((element) => {
+gsap.utils.toArray(".reveal").forEach(element => {
 
   gsap.fromTo(element,
 
-    {
-      opacity: 0,
-      y: 70
-    },
+    { opacity: 0, y: 65 },
 
     {
       opacity: 1,
       y: 0,
-      duration: 1.2,
+      duration: 1.1,
       ease: "power3.out",
 
       scrollTrigger: {
@@ -1682,7 +1463,6 @@ gsap.utils.toArray(".reveal").forEach((element) => {
         start: "top 88%",
         toggleActions: "play none none reverse"
       }
-
     }
 
   );
@@ -1690,64 +1470,215 @@ gsap.utils.toArray(".reveal").forEach((element) => {
 });
 
 
-/* GALLERY PARALLAX */
+/* PHOTO6 - IMAGE FROM LEFT */
 
-gsap.utils.toArray(".photo img").forEach((img) => {
+const firstStory = document.querySelector("#poetry1");
 
-  gsap.fromTo(img,
+gsap.fromTo(
+  firstStory.querySelector(".story-image"),
 
-    { scale: 1.2 },
+  {
+    opacity: 0,
+    x: -180,
+    rotation: -12,
+    scale: .85
+  },
 
-    {
-      scale: 1,
-      ease: "none",
+  {
+    opacity: 1,
+    x: 0,
+    rotation: 0,
+    scale: 1,
+    duration: 1.5,
+    ease: "power4.out",
 
-      scrollTrigger: {
-        trigger: img,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 1
-      }
+    scrollTrigger: {
+      trigger: firstStory,
+      start: "top 70%",
+      toggleActions: "play none none reverse"
+    }
+  }
+);
 
+
+/* PHOTO8 - TEXT FROM LEFT */
+
+const secondStory = document.querySelector("#poetry2");
+
+gsap.fromTo(
+  secondStory.querySelector(".story-content"),
+
+  {
+    opacity: 0,
+    x: -150,
+    y: 30
+  },
+
+  {
+    opacity: 1,
+    x: 0,
+    y: 0,
+    duration: 1.4,
+    ease: "power4.out",
+
+    scrollTrigger: {
+      trigger: secondStory,
+      start: "top 70%",
+      toggleActions: "play none none reverse"
+    }
+  }
+);
+
+
+/* PHOTO8 - IMAGE FROM RIGHT */
+
+gsap.fromTo(
+  secondStory.querySelector(".story-image"),
+
+  {
+    opacity: 0,
+    x: 180,
+    rotation: 12,
+    scale: .85
+  },
+
+  {
+    opacity: 1,
+    x: 0,
+    rotation: 0,
+    scale: 1,
+    duration: 1.5,
+    delay: .2,
+    ease: "power4.out",
+
+    scrollTrigger: {
+      trigger: secondStory,
+      start: "top 70%",
+      toggleActions: "play none none reverse"
+    }
+  }
+);
+
+
+/* PHOTO6 - TEXT ANIMATION */
+
+gsap.fromTo(
+  firstStory.querySelectorAll(
+    ".story-kicker, .story-heading, .story-description, .hindi-quote, .story-signature"
+  ),
+
+  { opacity: 0, y: 35 },
+
+  {
+    opacity: 1,
+    y: 0,
+    duration: .9,
+    stagger: .16,
+    ease: "power3.out",
+
+    scrollTrigger: {
+      trigger: firstStory,
+      start: "top 70%",
+      toggleActions: "play none none reverse"
+    }
+  }
+);
+
+
+/* PHOTO8 - TEXT ANIMATION */
+
+gsap.fromTo(
+  secondStory.querySelectorAll(
+    ".story-kicker, .story-heading, .story-description, .hindi-quote, .story-signature"
+  ),
+
+  { opacity: 0, y: 35 },
+
+  {
+    opacity: 1,
+    y: 0,
+    duration: .9,
+    stagger: .2,
+    ease: "power3.out",
+
+    scrollTrigger: {
+      trigger: secondStory,
+      start: "top 70%",
+      toggleActions: "play none none reverse"
+    }
+  }
+);
+
+
+/* IMAGE PARALLAX */
+
+gsap.utils.toArray(".story-image-frame img").forEach(img => {
+
+  gsap.to(img, {
+
+    y: isMobile ? -12 : -35,
+    scale: 1.08,
+    ease: "none",
+
+    scrollTrigger: {
+      trigger: img.closest(".love-story"),
+      start: "top bottom",
+      end: "bottom top",
+      scrub: 1
     }
 
-  );
+  });
 
 });
 
 
-/* DEVICE PERFORMANCE */
+/* FLOATING HEART DECORATIONS */
 
-const isMobile = window.innerWidth <= 600;
+gsap.utils.toArray(".floating-heart").forEach((heart, i) => {
+
+  gsap.to(heart, {
+
+    y: -18,
+    rotation: 12,
+    duration: 2 + (i % 3) * .5,
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut"
+
+  });
+
+});
 
 
-/* FLOATING HEARTS */
+/* FLOATING BACKGROUND HEARTS */
 
 function createHeart() {
 
   const heart = document.createElement("div");
 
-  heart.className = "heart";
-
-  heart.innerHTML = [
-    "❤️", "💗", "💕", "✨"
-  ][Math.floor(Math.random() * 4)];
-
+  heart.style.position = "fixed";
+  heart.style.bottom = "-30px";
   heart.style.left = Math.random() * 100 + "vw";
+  heart.style.zIndex = "5";
+  heart.style.pointerEvents = "none";
 
   heart.style.fontSize =
     (12 + Math.random() * 20) + "px";
 
-  heart.style.animationDuration =
-    (5 + Math.random() * 5) + "s";
+  heart.innerHTML = ["❤️", "💗", "💕", "✨"][
+    Math.floor(Math.random() * 4)
+  ];
+
+  heart.style.animation =
+    "surpriseHeart 7s linear forwards";
 
   document.body.appendChild(heart);
 
-  setTimeout(() => heart.remove(), 10000);
+  setTimeout(() => heart.remove(), 7500);
 
 }
 
-setInterval(createHeart, isMobile ? 1800 : 1000);
+setInterval(createHeart, isMobile ? 2000 : 1200);
 
 
 /* GIFT SURPRISE */
@@ -1766,10 +1697,7 @@ function openSurprise() {
 
   const instruction = document.getElementById("giftInstruction");
 
-  instruction.innerHTML = "A LITTLE SURPRISE FOR YOU ❤️";
-
-
-  /* GIFT SHAKE */
+  instruction.textContent = "A LITTLE SURPRISE FOR YOU ❤️";
 
   gsap.to(gift, {
 
@@ -1781,8 +1709,6 @@ function openSurprise() {
 
     onComplete: () => {
 
-      /* GIFT DISAPPEARS */
-
       gsap.to(gift, {
 
         scale: 0,
@@ -1793,8 +1719,6 @@ function openSurprise() {
         onComplete: () => {
 
           gift.style.display = "none";
-
-          /* REVEAL PHOTO15 */
 
           photo.style.display = "block";
 
@@ -1808,11 +1732,7 @@ function openSurprise() {
 
           });
 
-          /* HEART EXPLOSION */
-
           launchLoveHearts(isMobile ? 90 : 180);
-
-          /* CONFETTI */
 
           launchConfetti();
 
@@ -1828,19 +1748,17 @@ function openSurprise() {
 
 gift.addEventListener("click", openSurprise);
 
-gift.addEventListener("keydown", (event) => {
+gift.addEventListener("keydown", event => {
 
   if (event.key === "Enter" || event.key === " ") {
-
     event.preventDefault();
     openSurprise();
-
   }
 
 });
 
 
-/* LOVE HEART EXPLOSION */
+/* HEART EXPLOSION */
 
 function launchLoveHearts(amount) {
 
@@ -1858,8 +1776,7 @@ function launchLoveHearts(amount) {
     heart.innerHTML =
       hearts[Math.floor(Math.random() * hearts.length)];
 
-    heart.style.left =
-      Math.random() * 100 + "vw";
+    heart.style.left = Math.random() * 100 + "vw";
 
     heart.style.fontSize =
       (15 + Math.random() * 35) + "px";
@@ -1880,9 +1797,7 @@ function launchLoveHearts(amount) {
 
 function launchConfetti() {
 
-  const symbols = [
-    "❤️", "✨", "💗", "🌸", "💕", "🎉"
-  ];
+  const symbols = ["❤️", "✨", "💗", "🌸", "💕", "🎉"];
 
   const amount = isMobile ? 35 : 70;
 
@@ -1890,17 +1805,14 @@ function launchConfetti() {
 
     const item = document.createElement("div");
 
-    item.innerHTML =
+    item.textContent =
       symbols[Math.floor(Math.random() * symbols.length)];
 
     item.style.position = "fixed";
     item.style.left = Math.random() * 100 + "vw";
     item.style.top = "-30px";
-
-    item.style.fontSize =
-      (15 + Math.random() * 20) + "px";
-
-    item.style.zIndex = 999;
+    item.style.fontSize = (15 + Math.random() * 20) + "px";
+    item.style.zIndex = "999";
     item.style.pointerEvents = "none";
 
     document.body.appendChild(item);
@@ -1925,7 +1837,6 @@ function launchConfetti() {
 /* MUSIC PLAYER */
 
 const music = document.getElementById("music");
-
 const musicBtn = document.getElementById("musicBtn");
 
 musicBtn.addEventListener("click", async () => {
@@ -1935,20 +1846,18 @@ musicBtn.addEventListener("click", async () => {
     try {
 
       await music.play();
-
-      musicBtn.innerHTML = "♫ MUSIC ON";
+      musicBtn.textContent = "♫ MUSIC ON";
 
     } catch (error) {
 
-      alert("Please add your music.mp3 file in the same folder.");
+      alert("Please add music.mp3 in the same folder.");
 
     }
 
   } else {
 
     music.pause();
-
-    musicBtn.innerHTML = "♫ MUSIC OFF";
+    musicBtn.textContent = "♫ MUSIC OFF";
 
   }
 
@@ -1958,7 +1867,6 @@ musicBtn.addEventListener("click", async () => {
 /* BACKGROUND PARTICLES */
 
 const canvas = document.getElementById("particles");
-
 const ctx = canvas.getContext("2d");
 
 let particles = [];
@@ -1981,52 +1889,33 @@ for(let i = 0; i < particleCount; i++) {
   particles.push({
 
     x: Math.random() * canvas.width,
-
     y: Math.random() * canvas.height,
-
     size: Math.random() * 2 + 1,
-
     speed: Math.random() * .5 + .15,
-
     alpha: Math.random()
 
   });
 
 }
 
-
 function animateParticles() {
 
-  ctx.clearRect(
-    0,
-    0,
-    canvas.width,
-    canvas.height
-  );
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   particles.forEach(p => {
 
     p.y -= p.speed;
 
     if(p.y < 0) {
-
       p.y = canvas.height;
       p.x = Math.random() * canvas.width;
-
     }
 
     ctx.beginPath();
 
-    ctx.arc(
-      p.x,
-      p.y,
-      p.size,
-      0,
-      Math.PI * 2
-    );
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
 
-    ctx.fillStyle =
-      `rgba(255,190,215,${p.alpha})`;
+    ctx.fillStyle = `rgba(255,190,215,${p.alpha})`;
 
     ctx.fill();
 
@@ -2037,6 +1926,13 @@ function animateParticles() {
 }
 
 animateParticles();
+
+
+/* REFRESH SCROLL POSITIONS */
+
+window.addEventListener("load", () => {
+  ScrollTrigger.refresh();
+});
 
 </script>
 
