@@ -20,7 +20,6 @@
   --pink: #f5a9bd;
   --white: #fff5f5;
   --muted: #bda9b1;
-  --red: #b52b55;
 }
 
 * {
@@ -30,9 +29,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-html {
-  scroll-behavior: auto;
-}
+html { scroll-behavior: auto; }
 
 body {
   background: var(--bg);
@@ -42,13 +39,9 @@ body {
   width: 100%;
 }
 
-img {
-  max-width: 100%;
-}
+img { max-width: 100%; }
 
-button {
-  touch-action: manipulation;
-}
+button { touch-action: manipulation; }
 
 ::selection {
   background: var(--pink);
@@ -83,6 +76,8 @@ button {
 @keyframes heartbeat {
   50% { transform: scale(1.3); }
 }
+
+/* BACKGROUND */
 
 canvas {
   position: fixed;
@@ -139,7 +134,7 @@ nav {
   cursor: pointer;
 }
 
-/* COMMON SECTIONS */
+/* SECTIONS */
 
 section {
   position: relative;
@@ -150,15 +145,14 @@ section {
   justify-content: center;
 }
 
-/* HERO */
+/* WELCOME HERO */
 
 .hero {
-  height: 100vh;
-  min-height: 650px;
+  min-height: 100vh;
   text-align: center;
   align-items: center;
   overflow: hidden;
-  padding-top: 150px;
+  padding-top: 130px;
   background:
     radial-gradient(ellipse at 50% 55%, #552037 0%, #24101d 35%, #10090e 75%);
 }
@@ -175,7 +169,10 @@ section {
 }
 
 @keyframes pulse {
-  to { transform: scale(1.4); opacity: .2; }
+  to {
+    transform: scale(1.4);
+    opacity: .2;
+  }
 }
 
 .eyebrow {
@@ -187,14 +184,61 @@ section {
   z-index: 3;
 }
 
+/* WELCOME PHOTO */
+
+.hero-photo-wrapper {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  margin: 28px 0 10px;
+  z-index: 3;
+  opacity: 0;
+  transform: scale(.7);
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  padding: 6px;
+  border: 2px solid var(--pink);
+  box-shadow:
+    0 0 20px #ff85b688,
+    0 0 65px #ff85b644;
+}
+
+.hero-photo-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border: 1px solid #f5a9bd77;
+  border-radius: 50%;
+  animation: rotateRing 12s linear infinite;
+}
+
+.hero-photo-wrapper::after {
+  content: "♥";
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+  color: white;
+  font-size: 30px;
+  filter: drop-shadow(0 0 10px #ff8bb8);
+}
+
+@keyframes rotateRing {
+  to { transform: rotate(360deg); }
+}
+
 .hero h1 {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(55px, 11vw, 145px);
+  font-size: clamp(55px, 11vw, 125px);
   line-height: .95;
   font-weight: 400;
   position: relative;
   z-index: 3;
-  margin: 30px 0;
+  margin: 25px 0;
 }
 
 .hero h1 span {
@@ -214,7 +258,7 @@ section {
 .enter-btn {
   position: relative;
   z-index: 3;
-  margin-top: 45px;
+  margin-top: 35px;
   padding: 17px 35px;
   border: 1px solid var(--pink);
   border-radius: 50px;
@@ -234,7 +278,7 @@ section {
 
 .scroll-indicator {
   position: absolute;
-  bottom: 35px;
+  bottom: 25px;
   font-size: 9px;
   letter-spacing: 4px;
   color: #cbaab8;
@@ -244,9 +288,9 @@ section {
   content: "";
   display: block;
   width: 1px;
-  height: 40px;
+  height: 35px;
   background: var(--pink);
-  margin: 15px auto 0;
+  margin: 12px auto 0;
   animation: scrollline 1.5s infinite;
 }
 
@@ -279,9 +323,7 @@ section {
   max-width: 950px;
 }
 
-.intro h2 em {
-  color: var(--pink);
-}
+.intro h2 em { color: var(--pink); }
 
 .intro p {
   max-width: 530px;
@@ -305,11 +347,9 @@ section {
   margin-bottom: 60px;
 }
 
-.gallery-title em {
-  color: var(--pink);
-}
+.gallery-title em { color: var(--pink); }
 
-.gallery-15 {
+.gallery-photos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
@@ -324,13 +364,8 @@ section {
   background: #321925;
 }
 
-.photo:nth-child(3n+2) {
-  margin-top: 45px;
-}
-
-.photo:nth-child(3n) {
-  margin-top: -20px;
-}
+.photo:nth-child(3n+2) { margin-top: 45px; }
+.photo:nth-child(3n) { margin-top: -20px; }
 
 .photo img {
   width: 100%;
@@ -370,9 +405,7 @@ section {
   font-weight: 400;
 }
 
-.memories h2 em {
-  color: var(--pink);
-}
+.memories h2 em { color: var(--pink); }
 
 .memory-text {
   margin-top: 40px;
@@ -398,9 +431,7 @@ section {
   align-items: center;
 }
 
-.letter .small-label {
-  color: #a33a5c;
-}
+.letter .small-label { color: #a33a5c; }
 
 .letter h2 {
   font-family: 'Playfair Display', serif;
@@ -431,7 +462,7 @@ section {
   font-size: 23px;
 }
 
-/* SECRET GIFT */
+/* SURPRISE GIFT */
 
 .gift-section {
   background:
@@ -474,9 +505,7 @@ section {
   user-select: none;
 }
 
-.gift:hover {
-  transform: scale(1.15);
-}
+.gift:hover { transform: scale(1.15); }
 
 .gift-glow {
   position: absolute;
@@ -559,7 +588,7 @@ section {
   }
 }
 
-/* FINAL CELEBRATION */
+/* FINAL */
 
 .final {
   text-align: center;
@@ -596,7 +625,7 @@ footer {
   letter-spacing: 3px;
 }
 
-/* SCROLL ANIMATION */
+/* REVEAL */
 
 .reveal {
   opacity: 0;
@@ -620,34 +649,28 @@ footer {
   }
 }
 
-/* TABLET RESPONSIVENESS */
+/* TABLETS */
 
 @media(max-width: 900px) {
+  section { padding: 100px 5%; }
 
-  section {
-    padding: 100px 5%;
-  }
-
-  .gallery-15 {
+  .gallery-photos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
 
-  .gallery-15 .photo,
-  .gallery-15 .photo:nth-child(n) {
+  .gallery-photos .photo,
+  .gallery-photos .photo:nth-child(n) {
     height: 350px;
     margin-top: 0;
   }
-
 }
 
-/* MOBILE RESPONSIVENESS */
+/* MOBILE */
 
 @media(max-width: 600px) {
 
-  body {
-    font-size: 14px;
-  }
+  body { font-size: 14px; }
 
   nav {
     padding: 15px 5%;
@@ -665,9 +688,7 @@ footer {
     letter-spacing: 1px;
   }
 
-  .nav-right span {
-    display: none;
-  }
+  .nav-right span { display: none; }
 
   .music-btn {
     padding: 11px 13px;
@@ -680,9 +701,11 @@ footer {
     padding: 100px 6%;
   }
 
+  /* MOBILE WELCOME */
+
   .hero {
     min-height: 100svh;
-    padding: 100px 5% 80px;
+    padding: 105px 5% 80px;
   }
 
   .hero::before {
@@ -690,10 +713,16 @@ footer {
     height: 280px;
   }
 
+  .hero-photo-wrapper {
+    width: 145px;
+    height: 145px;
+    margin: 25px 0 10px;
+  }
+
   .hero h1 {
     font-size: clamp(46px, 12vw, 70px);
     line-height: 1.05;
-    margin: 25px 0;
+    margin: 20px 0;
   }
 
   .eyebrow {
@@ -710,12 +739,10 @@ footer {
   .enter-btn {
     padding: 16px 24px;
     font-size: 10px;
-    margin-top: 35px;
+    margin-top: 30px;
   }
 
-  .scroll-indicator {
-    bottom: 20px;
-  }
+  .scroll-indicator { bottom: 20px; }
 
   .small-label {
     font-size: 9px;
@@ -734,11 +761,9 @@ footer {
     line-height: 2;
   }
 
-  /* MOBILE PHOTO GALLERY */
+  /* MOBILE GALLERY */
 
-  .gallery-section {
-    padding: 100px 5%;
-  }
+  .gallery-section { padding: 100px 5%; }
 
   .gallery-title {
     font-size: clamp(38px, 10vw, 58px);
@@ -746,20 +771,20 @@ footer {
     line-height: 1.15;
   }
 
-  .gallery-15 {
+  .gallery-photos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
-  .gallery-15 .photo,
-  .gallery-15 .photo:nth-child(n) {
+  .gallery-photos .photo,
+  .gallery-photos .photo:nth-child(n) {
     width: 100%;
     height: 260px;
     margin: 0;
     border-radius: 7px;
   }
 
-  .gallery-15 .photo img {
+  .gallery-photos .photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -770,29 +795,22 @@ footer {
     font-size: 14px;
   }
 
-  /* LETTER */
+  /* MOBILE LETTER */
 
-  .letter h2 {
-    font-size: 45px;
-  }
+  .letter h2 { font-size: 45px; }
 
   .letter-card {
-    width: 100%;
     padding: 25px 20px;
     margin-top: 30px;
     font-size: 15px;
     line-height: 2;
   }
 
-  .letter-card .signature {
-    font-size: 20px;
-  }
+  .letter-card .signature { font-size: 20px; }
 
-  /* MOBILE GIFT SURPRISE */
+  /* MOBILE SURPRISE */
 
-  .gift-section {
-    padding: 100px 6%;
-  }
+  .gift-section { padding: 100px 6%; }
 
   .gift-section h2 {
     font-size: clamp(36px, 9vw, 52px);
@@ -810,14 +828,11 @@ footer {
     margin: 35px 0 20px;
   }
 
-  .gift {
-    font-size: 105px;
-  }
+  .gift { font-size: 105px; }
 
   .gift-instruction {
     font-size: 9px;
     letter-spacing: 2px;
-    line-height: 1.8;
   }
 
   .surprise-photo {
@@ -826,9 +841,7 @@ footer {
     margin-top: 30px;
   }
 
-  .photo-frame {
-    padding: 8px;
-  }
+  .photo-frame { padding: 8px; }
 
   .photo-frame img {
     width: 100%;
@@ -859,65 +872,56 @@ footer {
     letter-spacing: 1.5px;
   }
 
-  .memory-number {
-    font-size: 90px;
-  }
+  .memory-number { font-size: 90px; }
 
   footer {
     padding: 25px 10px;
     font-size: 9px;
     letter-spacing: 2px;
   }
-
 }
 
 /* VERY SMALL PHONES */
 
 @media(max-width: 380px) {
 
-  .gallery-15 {
+  .gallery-photos {
     grid-template-columns: 1fr;
   }
 
-  .gallery-15 .photo,
-  .gallery-15 .photo:nth-child(n) {
+  .gallery-photos .photo,
+  .gallery-photos .photo:nth-child(n) {
     height: 350px;
   }
 
-  .hero h1 {
-    font-size: 45px;
+  .hero h1 { font-size: 45px; }
+
+  .hero-photo-wrapper {
+    width: 125px;
+    height: 125px;
   }
 
-  .logo {
-    font-size: 17px;
-  }
+  .logo { font-size: 17px; }
 
-  .music-btn {
-    padding: 10px;
-  }
+  .music-btn { padding: 10px; }
 
-  .letter-card {
-    padding: 20px 16px;
-  }
-
+  .letter-card { padding: 20px 16px; }
 }
 
-/* REDUCED MOTION ACCESSIBILITY */
+/* REDUCED MOTION */
 
 @media(prefers-reduced-motion: reduce) {
-
   .heart,
   .surprise-heart {
     animation: none;
   }
-
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOADER -->
+<!-- LOADING SCREEN -->
 
 <div id="loader">
   <div class="loader-heart">❤️</div>
@@ -942,12 +946,21 @@ footer {
   <source src="music.mp3" type="audio/mpeg">
 </audio>
 
-<!-- HERO -->
+<!-- WELCOME PAGE WITH KARISHMA'S PHOTO -->
 
 <section class="hero" id="home">
 
   <div class="eyebrow hero-reveal">
     A LITTLE WORLD MADE FOR YOU
+  </div>
+
+  <div class="hero-photo-wrapper" id="heroPhoto">
+    <img
+      src="photo1.jpeg"
+      class="hero-photo"
+      alt="Karishma"
+      fetchpriority="high"
+    >
   </div>
 
   <h1 class="hero-reveal">
@@ -988,13 +1001,14 @@ footer {
     A beautiful soul, a beautiful smile,
     and a person who deserves all the happiness
     this universe can offer.
+
     Today, this little corner of the internet
     belongs entirely to you.
   </p>
 
 </section>
 
-<!-- PHOTO GALLERY: IMAGE 1 TO 14 -->
+<!-- GALLERY PHOTO 1 TO 14 -->
 
 <section class="gallery-section" id="gallery">
 
@@ -1006,75 +1020,75 @@ footer {
     Memories that <em>feel like magic.</em>
   </h2>
 
-  <div class="gallery-15">
+  <div class="gallery-photos">
 
     <div class="photo reveal">
-      <img src="image1.jpeg" alt="Memory 1" loading="lazy">
+      <img src="photo1.jpeg" alt="Memory 1" loading="lazy">
       <div class="photo-caption">Beautiful moments ♡</div>
     </div>
 
     <div class="photo reveal">
-      <img src="image2.jpeg" alt="Memory 2" loading="lazy">
+      <img src="photo2.jpeg" alt="Memory 2" loading="lazy">
       <div class="photo-caption">Little happiness.</div>
     </div>
 
     <div class="photo reveal">
-      <img src="image3.jpeg" alt="Memory 3" loading="lazy">
+      <img src="photo3.jpeg" alt="Memory 3" loading="lazy">
       <div class="photo-caption">Forever memories.</div>
     </div>
 
     <div class="photo reveal">
-      <img src="image4.jpeg" alt="Memory 4" loading="lazy">
+      <img src="photo4.jpeg" alt="Memory 4" loading="lazy">
       <div class="photo-caption">A moment to remember.</div>
     </div>
 
     <div class="photo reveal">
-      <img src="image5.jpeg" alt="Memory 5" loading="lazy">
+      <img src="photo5.jpeg" alt="Memory 5" loading="lazy">
       <div class="photo-caption">Simply magical.</div>
     </div>
 
     <div class="photo reveal">
-      <img src="image6.jpeg" alt="Memory 6" loading="lazy">
+      <img src="photo6.jpeg" alt="Memory 6" loading="lazy">
       <div class="photo-caption">My favourite moments.</div>
     </div>
 
     <div class="photo reveal">
-      <img src="image7.jpeg" alt="Memory 7" loading="lazy">
+      <img src="photo7.jpeg" alt="Memory 7" loading="lazy">
       <div class="photo-caption">Little things, big feelings.</div>
     </div>
 
     <div class="photo reveal">
-      <img src="image8.jpeg" alt="Memory 8" loading="lazy">
+      <img src="photo8.jpeg" alt="Memory 8" loading="lazy">
       <div class="photo-caption">A little piece of happiness.</div>
     </div>
 
     <div class="photo reveal">
-      <img src="image9.jpeg" alt="Memory 9" loading="lazy">
+      <img src="photo9.jpeg" alt="Memory 9" loading="lazy">
       <div class="photo-caption">Beautifully unforgettable.</div>
     </div>
 
     <div class="photo reveal">
-      <img src="image10.jpeg" alt="Memory 10" loading="lazy">
+      <img src="photo10.jpeg" alt="Memory 10" loading="lazy">
       <div class="photo-caption">Moments like these.</div>
     </div>
 
     <div class="photo reveal">
-      <img src="image11.jpeg" alt="Memory 11" loading="lazy">
+      <img src="photo11.jpeg" alt="Memory 11" loading="lazy">
       <div class="photo-caption">Forever in my heart.</div>
     </div>
 
     <div class="photo reveal">
-      <img src="image12.jpeg" alt="Memory 12" loading="lazy">
+      <img src="photo12.jpeg" alt="Memory 12" loading="lazy">
       <div class="photo-caption">Pure happiness.</div>
     </div>
 
     <div class="photo reveal">
-      <img src="image13.jpeg" alt="Memory 13" loading="lazy">
+      <img src="photo13.jpeg" alt="Memory 13" loading="lazy">
       <div class="photo-caption">A beautiful memory.</div>
     </div>
 
     <div class="photo reveal">
-      <img src="image14.jpeg" alt="Memory 14" loading="lazy">
+      <img src="photo14.jpeg" alt="Memory 14" loading="lazy">
       <div class="photo-caption">More reasons to smile.</div>
     </div>
 
@@ -1098,6 +1112,7 @@ footer {
     Never stop smiling. Never stop dreaming.
     Never let the world take away the beautiful
     things that make you who you are.
+
     You deserve unexpected happiness,
     endless laughter, beautiful adventures
     and everything your heart wishes for.
@@ -1155,7 +1170,7 @@ footer {
 
 </section>
 
-<!-- SECRET GIFT BOX -->
+<!-- SECRET GIFT BOX WITH PHOTO 15 -->
 
 <section class="gift-section" id="surprise">
 
@@ -1174,7 +1189,7 @@ footer {
   <div class="gift-container" id="giftContainer">
 
     <div class="gift" id="gift" role="button"
-         tabindex="0" aria-label="Open your birthday surprise">
+      tabindex="0" aria-label="Open your birthday surprise">
       🎁
     </div>
 
@@ -1186,12 +1201,10 @@ footer {
     TAP THE GIFT TO OPEN YOUR SURPRISE ❤️
   </p>
 
-  <!-- IMAGE 15: SECRET PHOTO -->
-
   <div class="surprise-photo" id="surprisePhoto">
 
     <div class="photo-frame">
-      <img src="image15.jpeg" alt="A special memory of Karishma">
+      <img src="photo15.jpeg" alt="A special memory of Karishma">
     </div>
 
     <h3>My favourite surprise ❤️</h3>
@@ -1244,7 +1257,7 @@ footer {
 gsap.registerPlugin(ScrollTrigger);
 
 
-/* LOADER */
+/* LOADER AND HERO ANIMATION */
 
 window.addEventListener('load', () => {
 
@@ -1263,6 +1276,14 @@ window.addEventListener('load', () => {
         duration: 1.3,
         stagger: .2,
         ease: "power4.out"
+      });
+
+      gsap.to("#heroPhoto", {
+        opacity: 1,
+        scale: 1,
+        duration: 1.5,
+        delay: .2,
+        ease: "back.out(1.7)"
       });
 
     }
@@ -1350,9 +1371,12 @@ gsap.utils.toArray(".photo img").forEach((img) => {
 });
 
 
-/* FLOATING HEARTS */
+/* DEVICE PERFORMANCE */
 
 const isMobile = window.innerWidth <= 600;
+
+
+/* FLOATING HEARTS */
 
 function createHeart() {
 
@@ -1425,7 +1449,7 @@ function openSurprise() {
 
           gift.style.display = "none";
 
-          /* REVEAL IMAGE 15 */
+          /* REVEAL PHOTO 15 */
 
           photo.style.display = "block";
 
@@ -1642,7 +1666,6 @@ function animateParticles() {
     if(p.y < 0) {
 
       p.y = canvas.height;
-
       p.x = Math.random() * canvas.width;
 
     }
