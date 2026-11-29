@@ -4,11 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10090e">
-<title>For Karishma ❤️</title>
+<meta name="theme-color" content="#fffafa">
+<title>Happy Birthday Karishma ❤️</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:wght@300;400;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -16,10 +16,11 @@
 
 <style>
 :root {
-  --bg: #10090e;
-  --pink: #f5a9bd;
-  --white: #fff5f5;
-  --muted: #bda9b1;
+  --dark: #321421;
+  --pink: #d77d9a;
+  --light-pink: #f5dce5;
+  --cream: #fffafa;
+  --muted: #896b7b;
 }
 
 * {
@@ -32,20 +33,18 @@
 html { scroll-behavior: auto; }
 
 body {
-  background: var(--bg);
-  color: var(--white);
   font-family: 'DM Sans', sans-serif;
+  background: #10090e;
+  color: white;
   overflow-x: hidden;
-  width: 100%;
 }
 
-img { max-width: 100%; }
-
-button { touch-action: manipulation; }
+button { font-family: inherit; cursor: pointer; }
+img { max-width: 100%; display: block; }
 
 ::selection {
-  background: var(--pink);
-  color: #160810;
+  background: #f5a9bd;
+  color: #321421;
 }
 
 /* LOADER */
@@ -63,23 +62,23 @@ button { touch-action: manipulation; }
 }
 
 .loader-heart {
-  font-size: 45px;
+  font-size: 48px;
   animation: heartbeat 1s infinite;
 }
 
 #loader p {
-  letter-spacing: 5px;
+  color: #f5a9bd;
   font-size: 10px;
-  color: var(--pink);
+  letter-spacing: 5px;
 }
 
 @keyframes heartbeat {
   50% { transform: scale(1.3); }
 }
 
-/* BACKGROUND */
+/* BACKGROUND EFFECTS */
 
-canvas {
+#particles {
   position: fixed;
   inset: 0;
   pointer-events: none;
@@ -89,7 +88,7 @@ canvas {
 .noise {
   position: fixed;
   inset: 0;
-  opacity: .035;
+  opacity: .025;
   pointer-events: none;
   z-index: 10;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
@@ -106,53 +105,65 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 28px 7%;
+  padding: 22px 7%;
+  transition: .4s;
 }
 
 .logo {
-  font-family: 'Playfair Display', serif;
-  color: var(--pink);
-  font-size: 23px;
-  font-style: italic;
+  font-family: 'Great Vibes', cursive;
+  font-size: 32px;
+  color: #e9a3ba;
 }
 
 .nav-right {
   display: flex;
-  gap: 25px;
   align-items: center;
-  font-size: 11px;
+  gap: 20px;
+  color: #d9b9c7;
+  font-size: 10px;
   letter-spacing: 2px;
-  color: var(--muted);
 }
 
 .music-btn {
-  border: 1px solid #704353;
-  padding: 10px 16px;
+  border: 1px solid #b76b87;
+  padding: 11px 17px;
   border-radius: 30px;
-  color: var(--pink);
   background: transparent;
-  cursor: pointer;
+  color: #f5b2c8;
+  font-size: 10px;
 }
 
-/* SECTIONS */
+/* GENERAL SECTIONS */
 
 section {
   position: relative;
   min-height: 100vh;
-  padding: 120px 8%;
+  padding: 110px 8%;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
-/* WELCOME HERO */
+.small-label {
+  color: var(--pink);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(65px);
+}
+
+/* PAGE 1 - WELCOME */
 
 .hero {
   min-height: 100vh;
   text-align: center;
   align-items: center;
   overflow: hidden;
-  padding-top: 130px;
   background:
     radial-gradient(ellipse at 50% 55%, #552037 0%, #24101d 35%, #10090e 75%);
 }
@@ -176,22 +187,19 @@ section {
 }
 
 .eyebrow {
-  font-size: 11px;
-  letter-spacing: 6px;
-  color: var(--pink);
-  text-transform: uppercase;
   position: relative;
   z-index: 3;
+  color: #f5a9bd;
+  font-size: 11px;
+  letter-spacing: 6px;
 }
-
-/* WELCOME PHOTO */
 
 .hero-photo-wrapper {
   position: relative;
+  z-index: 3;
   width: 190px;
   height: 190px;
-  margin: 28px 0 10px;
-  z-index: 3;
+  margin: 30px 0 15px;
   opacity: 0;
   transform: scale(.7);
 }
@@ -202,10 +210,8 @@ section {
   object-fit: cover;
   border-radius: 50%;
   padding: 6px;
-  border: 2px solid var(--pink);
-  box-shadow:
-    0 0 20px #ff85b688,
-    0 0 65px #ff85b644;
+  border: 2px solid #f5a9bd;
+  box-shadow: 0 0 25px #ff85b688, 0 0 65px #ff85b644;
 }
 
 .hero-photo-wrapper::before {
@@ -232,27 +238,27 @@ section {
 }
 
 .hero h1 {
+  position: relative;
+  z-index: 3;
   font-family: 'Playfair Display', serif;
   font-size: clamp(55px, 11vw, 125px);
   line-height: .95;
   font-weight: 400;
-  position: relative;
-  z-index: 3;
   margin: 25px 0;
 }
 
 .hero h1 span {
   display: block;
-  color: var(--pink);
+  color: #f5a9bd;
   font-style: italic;
 }
 
 .hero-sub {
+  position: relative;
+  z-index: 3;
   color: #d7bdc7;
   font-size: 14px;
   letter-spacing: 2px;
-  position: relative;
-  z-index: 3;
 }
 
 .enter-btn {
@@ -260,18 +266,17 @@ section {
   z-index: 3;
   margin-top: 35px;
   padding: 17px 35px;
-  border: 1px solid var(--pink);
+  border: 1px solid #f5a9bd;
   border-radius: 50px;
   background: transparent;
   color: white;
   letter-spacing: 2px;
   font-size: 11px;
-  cursor: pointer;
   transition: .4s;
 }
 
 .enter-btn:hover {
-  background: var(--pink);
+  background: #f5a9bd;
   color: #180a11;
   transform: scale(1.08);
 }
@@ -289,7 +294,7 @@ section {
   display: block;
   width: 1px;
   height: 35px;
-  background: var(--pink);
+  background: #f5a9bd;
   margin: 12px auto 0;
   animation: scrollline 1.5s infinite;
 }
@@ -299,20 +304,172 @@ section {
   to { transform: scaleY(1); transform-origin: top; }
 }
 
-/* INTRO */
+/* EDITORIAL POETRY PAGES */
+
+.poetry-section {
+  min-height: 100vh;
+  background: #fffdfd;
+  color: #57263f;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 9%;
+  padding: 75px 7%;
+  overflow: hidden;
+}
+
+.poetry-section.second {
+  background: #fffafa;
+}
+
+.poetry-photo {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  height: 740px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poetry-photo-frame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 13px;
+  background: white;
+  box-shadow: 0 25px 65px #52243d22;
+  transform: rotate(-3deg);
+  border-radius: 5px;
+  transition: transform .8s ease;
+}
+
+.poetry-photo-frame:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.poetry-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-back {
+  position: absolute;
+  inset: 25px -22px -15px 22px;
+  border: 1px solid #e5b3c2;
+  border-radius: 7px;
+  transform: rotate(4deg);
+}
+
+.poetry-content {
+  position: relative;
+  z-index: 3;
+  max-width: 650px;
+  padding: 30px 0;
+}
+
+.poetry-small-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(34px, 3.5vw, 48px);
+  color: #ce7895;
+  margin-bottom: 20px;
+}
+
+.poetry-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 5vw, 76px);
+  font-weight: 400;
+  line-height: 1.08;
+  color: #57263f;
+  margin-bottom: 28px;
+}
+
+.poetry-content p {
+  color: #896b7b;
+  font-size: 18px;
+  line-height: 2;
+  max-width: 600px;
+}
+
+.poetry-quote {
+  margin-top: 35px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(20px, 2.2vw, 30px);
+  line-height: 1.5;
+  color: #a94c70;
+}
+
+.decor-heart {
+  position: absolute;
+  z-index: 3;
+  color: #f18caf;
+  font-size: 28px;
+  animation: heartFloat 3s ease-in-out infinite;
+}
+
+.heart-one {
+  top: 10%;
+  right: -35px;
+}
+
+.heart-two {
+  bottom: 20%;
+  left: -30px;
+  animation-delay: 1s;
+}
+
+.heart-three {
+  top: 45%;
+  right: -60px;
+  font-size: 22px;
+  animation-delay: 1.5s;
+}
+
+.decor-star {
+  position: absolute;
+  right: 10%;
+  bottom: -20px;
+  color: #d8ad75;
+  font-size: 25px;
+}
+
+@keyframes heartFloat {
+  50% {
+    transform: translateY(-15px) rotate(12deg);
+  }
+}
+
+/* POETRY PAGE 2 - IMAGE ON RIGHT */
+
+.poetry-section.second {
+  grid-template-columns: 1fr 1fr;
+}
+
+.poetry-section.second .poetry-photo {
+  order: 2;
+}
+
+.poetry-section.second .poetry-content {
+  order: 1;
+}
+
+.poetry-section.second .poetry-photo-frame {
+  transform: rotate(3deg);
+}
+
+.poetry-section.second .photo-back {
+  transform: rotate(-4deg);
+}
+
+/* INTRO MESSAGE */
 
 .intro {
   text-align: center;
   align-items: center;
   background: #160c13;
-}
-
-.small-label {
-  color: var(--pink);
-  font-size: 10px;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  margin-bottom: 35px;
 }
 
 .intro h2 {
@@ -323,17 +480,19 @@ section {
   max-width: 950px;
 }
 
-.intro h2 em { color: var(--pink); }
+.intro h2 em {
+  color: #f5a9bd;
+}
 
 .intro p {
   max-width: 530px;
   line-height: 2;
-  color: var(--muted);
+  color: #bda9b1;
   margin-top: 35px;
   font-size: 14px;
 }
 
-/* PHOTO GALLERY */
+/* GALLERY */
 
 .gallery-section {
   background: #10090e;
@@ -347,7 +506,9 @@ section {
   margin-bottom: 60px;
 }
 
-.gallery-title em { color: var(--pink); }
+.gallery-title em {
+  color: #f5a9bd;
+}
 
 .gallery-photos {
   display: grid;
@@ -364,8 +525,13 @@ section {
   background: #321925;
 }
 
-.photo:nth-child(3n+2) { margin-top: 45px; }
-.photo:nth-child(3n) { margin-top: -20px; }
+.photo:nth-child(3n+2) {
+  margin-top: 45px;
+}
+
+.photo:nth-child(3n) {
+  margin-top: -20px;
+}
 
 .photo img {
   width: 100%;
@@ -391,7 +557,7 @@ section {
   font-size: 20px;
 }
 
-/* MEMORIES */
+/* SPECIAL MESSAGE */
 
 .memories {
   background: #21101a;
@@ -405,7 +571,9 @@ section {
   font-weight: 400;
 }
 
-.memories h2 em { color: var(--pink); }
+.memories h2 em {
+  color: #f5a9bd;
+}
 
 .memory-text {
   margin-top: 40px;
@@ -431,7 +599,9 @@ section {
   align-items: center;
 }
 
-.letter .small-label { color: #a33a5c; }
+.letter .small-label {
+  color: #a33a5c;
+}
 
 .letter h2 {
   font-family: 'Playfair Display', serif;
@@ -462,11 +632,10 @@ section {
   font-size: 23px;
 }
 
-/* SURPRISE GIFT */
+/* GIFT SURPRISE */
 
 .gift-section {
-  background:
-    radial-gradient(circle at center, #54213b 0%, #160b13 65%);
+  background: radial-gradient(circle at center, #54213b 0%, #160b13 65%);
   text-align: center;
   align-items: center;
   overflow: hidden;
@@ -505,7 +674,15 @@ section {
   user-select: none;
 }
 
-.gift:hover { transform: scale(1.15); }
+.gift:hover {
+  transform: scale(1.15);
+}
+
+.gift:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 8px;
+  border-radius: 10px;
+}
 
 .gift-glow {
   position: absolute;
@@ -518,7 +695,9 @@ section {
 }
 
 @keyframes giftfloat {
-  50% { transform: translateY(-20px) rotate(5deg); }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
 }
 
 .gift-instruction {
@@ -541,13 +720,10 @@ section {
   padding: 12px;
   background: #fff0f4;
   border-radius: 5px;
-  box-shadow:
-    0 0 60px #ff6caa55,
-    0 20px 70px #00000080;
+  box-shadow: 0 0 60px #ff6caa55, 0 20px 70px #00000080;
 }
 
 .photo-frame img {
-  display: block;
   width: 100%;
   max-height: 530px;
   object-fit: contain;
@@ -556,7 +732,7 @@ section {
 
 .surprise-photo h3 {
   font-family: 'Playfair Display', serif;
-  color: var(--pink);
+  color: #f5a9bd;
   font-size: 32px;
   margin-top: 30px;
 }
@@ -567,6 +743,8 @@ section {
   line-height: 2;
   margin-top: 15px;
 }
+
+/* SURPRISE HEARTS */
 
 .surprise-heart {
   position: fixed;
@@ -593,8 +771,7 @@ section {
 .final {
   text-align: center;
   align-items: center;
-  background:
-    radial-gradient(ellipse at center, #67243d 0%, #190c14 60%, #10090e 100%);
+  background: radial-gradient(ellipse at center, #67243d 0%, #190c14 60%, #10090e 100%);
 }
 
 .final h2 {
@@ -606,7 +783,7 @@ section {
 
 .final h2 em {
   display: block;
-  color: var(--pink);
+  color: #f5a9bd;
 }
 
 .final p {
@@ -625,34 +802,26 @@ footer {
   letter-spacing: 3px;
 }
 
-/* REVEAL */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(65px);
-}
-
-/* FLOATING HEARTS */
-
-.heart {
-  position: fixed;
-  bottom: -30px;
-  z-index: 5;
-  pointer-events: none;
-  animation: floatHeart 7s linear forwards;
-}
-
-@keyframes floatHeart {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-/* TABLETS */
+/* TABLET */
 
 @media(max-width: 900px) {
-  section { padding: 100px 5%; }
+
+  section {
+    padding: 100px 5%;
+  }
+
+  .poetry-section {
+    gap: 5%;
+    padding: 80px 5%;
+  }
+
+  .poetry-photo {
+    height: 550px;
+  }
+
+  .poetry-content h2 {
+    font-size: 48px;
+  }
 
   .gallery-photos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -664,13 +833,12 @@ footer {
     height: 350px;
     margin-top: 0;
   }
+
 }
 
 /* MOBILE */
 
 @media(max-width: 600px) {
-
-  body { font-size: 14px; }
 
   nav {
     padding: 15px 5%;
@@ -678,7 +846,7 @@ footer {
   }
 
   .logo {
-    font-size: 19px;
+    font-size: 25px;
     white-space: nowrap;
   }
 
@@ -688,7 +856,9 @@ footer {
     letter-spacing: 1px;
   }
 
-  .nav-right span { display: none; }
+  .nav-right span {
+    display: none;
+  }
 
   .music-btn {
     padding: 11px 13px;
@@ -701,10 +871,9 @@ footer {
     padding: 100px 6%;
   }
 
-  /* MOBILE WELCOME */
+  /* WELCOME */
 
   .hero {
-    min-height: 100svh;
     padding: 105px 5% 80px;
   }
 
@@ -742,7 +911,77 @@ footer {
     margin-top: 30px;
   }
 
-  .scroll-indicator { bottom: 20px; }
+  .scroll-indicator {
+    bottom: 20px;
+  }
+
+  /* POETRY PAGES */
+
+  .poetry-section,
+  .poetry-section.second {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    padding: 100px 8% 80px;
+    text-align: center;
+  }
+
+  .poetry-section .poetry-photo,
+  .poetry-section.second .poetry-photo {
+    order: 1;
+    width: 85%;
+    max-width: 360px;
+    height: 430px;
+    margin: 0 auto;
+  }
+
+  .poetry-section .poetry-content,
+  .poetry-section.second .poetry-content {
+    order: 2;
+    padding: 0;
+  }
+
+  .poetry-photo-frame {
+    padding: 9px;
+  }
+
+  .photo-back {
+    inset: 15px -12px -12px 12px;
+  }
+
+  .heart-one {
+    right: -22px;
+  }
+
+  .heart-two {
+    left: -22px;
+  }
+
+  .heart-three {
+    right: -30px;
+  }
+
+  .poetry-small-title {
+    font-size: 34px;
+    margin-bottom: 20px;
+  }
+
+  .poetry-content h2 {
+    font-size: clamp(40px, 11vw, 55px);
+    line-height: 1.15;
+    margin-bottom: 22px;
+  }
+
+  .poetry-content p {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .poetry-quote {
+    font-size: 22px;
+    margin-top: 25px;
+  }
+
+  /* INTRO */
 
   .small-label {
     font-size: 9px;
@@ -761,9 +1000,11 @@ footer {
     line-height: 2;
   }
 
-  /* MOBILE GALLERY */
+  /* GALLERY */
 
-  .gallery-section { padding: 100px 5%; }
+  .gallery-section {
+    padding: 100px 5%;
+  }
 
   .gallery-title {
     font-size: clamp(38px, 10vw, 58px);
@@ -784,20 +1025,16 @@ footer {
     border-radius: 7px;
   }
 
-  .gallery-photos .photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
   .photo-caption {
     padding: 25px 10px 12px;
     font-size: 14px;
   }
 
-  /* MOBILE LETTER */
+  /* LETTER */
 
-  .letter h2 { font-size: 45px; }
+  .letter h2 {
+    font-size: 45px;
+  }
 
   .letter-card {
     padding: 25px 20px;
@@ -806,11 +1043,15 @@ footer {
     line-height: 2;
   }
 
-  .letter-card .signature { font-size: 20px; }
+  .letter-card .signature {
+    font-size: 20px;
+  }
 
-  /* MOBILE SURPRISE */
+  /* GIFT */
 
-  .gift-section { padding: 100px 6%; }
+  .gift-section {
+    padding: 100px 6%;
+  }
 
   .gift-section h2 {
     font-size: clamp(36px, 9vw, 52px);
@@ -828,7 +1069,9 @@ footer {
     margin: 35px 0 20px;
   }
 
-  .gift { font-size: 105px; }
+  .gift {
+    font-size: 105px;
+  }
 
   .gift-instruction {
     font-size: 9px;
@@ -841,10 +1084,11 @@ footer {
     margin-top: 30px;
   }
 
-  .photo-frame { padding: 8px; }
+  .photo-frame {
+    padding: 8px;
+  }
 
   .photo-frame img {
-    width: 100%;
     max-height: 60svh;
     object-fit: contain;
   }
@@ -872,13 +1116,16 @@ footer {
     letter-spacing: 1.5px;
   }
 
-  .memory-number { font-size: 90px; }
+  .memory-number {
+    font-size: 90px;
+  }
 
   footer {
     padding: 25px 10px;
     font-size: 9px;
     letter-spacing: 2px;
   }
+
 }
 
 /* VERY SMALL PHONES */
@@ -894,34 +1141,46 @@ footer {
     height: 350px;
   }
 
-  .hero h1 { font-size: 45px; }
+  .hero h1 {
+    font-size: 45px;
+  }
 
   .hero-photo-wrapper {
     width: 125px;
     height: 125px;
   }
 
-  .logo { font-size: 17px; }
+  .poetry-section .poetry-photo,
+  .poetry-section.second .poetry-photo {
+    height: 360px;
+  }
 
-  .music-btn { padding: 10px; }
+  .poetry-content h2 {
+    font-size: 39px;
+  }
 
-  .letter-card { padding: 20px 16px; }
+  .letter-card {
+    padding: 20px 16px;
+  }
+
 }
 
 /* REDUCED MOTION */
 
 @media(prefers-reduced-motion: reduce) {
+
   .heart,
   .surprise-heart {
     animation: none;
   }
+
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOADING SCREEN -->
+<!-- LOADER -->
 
 <div id="loader">
   <div class="loader-heart">❤️</div>
@@ -946,7 +1205,7 @@ footer {
   <source src="music.mp3" type="audio/mpeg">
 </audio>
 
-<!-- WELCOME PAGE WITH KARISHMA'S PHOTO -->
+<!-- PAGE 1: WELCOME -->
 
 <section class="hero" id="home">
 
@@ -955,12 +1214,7 @@ footer {
   </div>
 
   <div class="hero-photo-wrapper" id="heroPhoto">
-    <img
-      src="photo1.jpeg"
-      class="hero-photo"
-      alt="Karishma"
-      fetchpriority="high"
-    >
+    <img src="photo1.jpeg" class="hero-photo" alt="Karishma" fetchpriority="high">
   </div>
 
   <h1 class="hero-reveal">
@@ -973,7 +1227,7 @@ footer {
   </p>
 
   <button class="enter-btn hero-reveal"
-    onclick="document.querySelector('#intro').scrollIntoView({behavior:'smooth'})">
+    onclick="document.querySelector('#poetry1').scrollIntoView({behavior:'smooth'})">
     ENTER YOUR LITTLE WORLD ♥
   </button>
 
@@ -983,9 +1237,99 @@ footer {
 
 </section>
 
-<!-- INTRO -->
+<!-- PAGE 2: PHOTO6 POETRY -->
 
-<section class="intro" id="intro">
+<section class="poetry-section" id="poetry1">
+
+  <div class="poetry-photo reveal">
+
+    <div class="photo-back"></div>
+
+    <div class="poetry-photo-frame">
+      <img src="photo6.jpeg" alt="Karishma smelling a flower" loading="lazy">
+    </div>
+
+    <span class="decor-heart heart-one">♥</span>
+    <span class="decor-heart heart-two">♥</span>
+    <span class="decor-heart heart-three">♥</span>
+    <span class="decor-star">✦</span>
+
+  </div>
+
+  <div class="poetry-content reveal">
+
+    <div class="poetry-small-title">
+      A little poetry
+    </div>
+
+    <h2>
+      You make the world
+      <br>
+      feel softer.
+    </h2>
+
+    <p>
+      There's something about the way you notice
+      tiny beautiful things. I hope you always keep
+      that gentle magic in you.
+    </p>
+
+    <div class="poetry-quote">
+      “Even the flowers seem to pause when you smile.”
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PAGE 3: PHOTO8 POETRY -->
+
+<section class="poetry-section second" id="poetry2">
+
+  <div class="poetry-photo reveal">
+
+    <div class="photo-back"></div>
+
+    <div class="poetry-photo-frame">
+      <img src="photo8.jpeg" alt="Karishma surrounded by green leaves" loading="lazy">
+    </div>
+
+    <span class="decor-heart heart-one">♥</span>
+    <span class="decor-heart heart-two">♥</span>
+    <span class="decor-heart heart-three">♥</span>
+    <span class="decor-star">✦</span>
+
+  </div>
+
+  <div class="poetry-content reveal">
+
+    <div class="poetry-small-title">
+      My favourite view
+    </div>
+
+    <h2>
+      Happiness looks a lot
+      <br>
+      like you.
+    </h2>
+
+    <p>
+      Some pictures don't need a pose or a perfect
+      moment. They just capture a little piece of
+      what makes you, you.
+    </p>
+
+    <div class="poetry-quote">
+      “If peace had a picture, I think it would look like this.”
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PAGE 4: INTRO -->
+
+<section class="intro">
 
   <div class="small-label reveal">
     01 — A SPECIAL DAY
@@ -1008,7 +1352,7 @@ footer {
 
 </section>
 
-<!-- GALLERY PHOTO 1 TO 14 -->
+<!-- PAGE 5: PHOTO GALLERY -->
 
 <section class="gallery-section" id="gallery">
 
@@ -1096,7 +1440,7 @@ footer {
 
 </section>
 
-<!-- SPECIAL MESSAGE -->
+<!-- PAGE 6: SPECIAL MESSAGE -->
 
 <section class="memories">
 
@@ -1127,7 +1471,7 @@ footer {
 
 </section>
 
-<!-- BIRTHDAY LETTER -->
+<!-- PAGE 7: BIRTHDAY LETTER -->
 
 <section class="letter">
 
@@ -1170,7 +1514,7 @@ footer {
 
 </section>
 
-<!-- SECRET GIFT BOX WITH PHOTO 15 -->
+<!-- PAGE 8: SURPRISE GIFT -->
 
 <section class="gift-section" id="surprise">
 
@@ -1223,7 +1567,7 @@ footer {
 
 </section>
 
-<!-- FINAL CELEBRATION -->
+<!-- PAGE 9: FINAL -->
 
 <section class="final">
 
@@ -1252,7 +1596,7 @@ footer {
 
 <script>
 
-/* GSAP */
+/* GSAP SETUP */
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -1287,6 +1631,7 @@ window.addEventListener('load', () => {
       });
 
     }
+
   });
 
 });
@@ -1345,7 +1690,7 @@ gsap.utils.toArray(".reveal").forEach((element) => {
 });
 
 
-/* PHOTO PARALLAX */
+/* GALLERY PARALLAX */
 
 gsap.utils.toArray(".photo img").forEach((img) => {
 
@@ -1449,7 +1794,7 @@ function openSurprise() {
 
           gift.style.display = "none";
 
-          /* REVEAL PHOTO 15 */
+          /* REVEAL PHOTO15 */
 
           photo.style.display = "block";
 
