@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#542238">
+<title>For You, My Love ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#542238;--berry:#873d5b;--rose:#c47b91;--blush:#f8e9e9;--cream:#fffaf5;--ink:#482b35;--gold:#cda56f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+button{font:inherit}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.hero{min-height:100svh;padding:55px 20px 65px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#fff 0%,#f9e9e9 50%,#eacbd2 100%)}
+.hero:before,.hero:after{content:"✦";position:absolute;color:#c99b6260;font-size:clamp(100px,20vw,230px);animation:twinkle 5s ease-in-out infinite}
+.hero:before{top:2%;left:4%}.hero:after{right:4%;bottom:2%;animation-delay:1.7s}
+.hero-inner{width:min(100%,950px);position:relative;z-index:1}
+.eyebrow{text-transform:uppercase;letter-spacing:.25em;font-size:10px;color:var(--berry);font-weight:700}
+h1,h2,h3,.script{font-family:"Playfair Display",serif}
+h1{font-size:clamp(48px,9vw,94px);line-height:1.04;margin:17px 0 10px;color:var(--wine);font-weight:600}
+h1 em{color:var(--berry);font-weight:500}
+.hero-sub{max-width:570px;margin:0 auto 24px;color:#795c65;line-height:1.85;font-size:14px}
+.hero-photos{display:flex;justify-content:center;align-items:center;gap:clamp(10px,3vw,28px);margin:25px auto 30px}
+.polaroid{background:#fff;padding:10px 10px 35px;box-shadow:0 16px 38px #54223824;border-radius:3px;position:relative;width:min(36vw,245px);transform:rotate(-7deg);transition:transform .4s}
+.polaroid:nth-child(2){transform:rotate(7deg) translateY(14px)}
+.polaroid:hover{transform:rotate(0) translateY(-7px)}
+.polaroid img{width:100%;height:clamp(180px,29vw,285px);object-fit:cover;display:block}
+.polaroid span{position:absolute;bottom:9px;left:5px;right:5px;font-family:"Great Vibes",cursive;font-size:22px;color:var(--berry)}
+.primary,.secondary{border:0;border-radius:999px;padding:14px 24px;cursor:pointer;transition:.25s}
+.primary{background:var(--wine);color:white;box-shadow:0 10px 28px #64243f30}
+.primary:hover,.secondary:hover{transform:translateY(-3px)}
+.secondary{background:#fff7f5;color:var(--wine);border:1px solid #e8cbd1}
+.hero-heart{font-size:25px;margin:4px 0 15px;animation:pulse 1.7s infinite}
+.scroll-note{margin-top:30px;font-size:9px;letter-spacing:.2em;color:#9d7580}
+section{padding:82px 20px}
+.section-head{text-align:center;max-width:720px;margin:0 auto 38px}
+.section-head .eyebrow{margin-bottom:11px}
+h2{font-size:clamp(37px,7vw,59px);color:var(--wine);font-weight:500;margin:0 0 13px}
+.section-head p{color:#806773;line-height:1.85;font-size:13px}
+.chapter{background:#fff}
+.photo-story{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,75px);align-items:center;padding:25px 0}
+.photo-story.reverse .photo-stack{order:2}
+.photo-stack{position:relative;width:min(100%,450px);margin:auto;padding:0 18px 18px 0}
+.photo-stack:before{content:"";position:absolute;inset:18px 0 0 18px;border:1px solid #d9b6bd;border-radius:5px;transform:rotate(4deg)}
+.photo-stack img{position:relative;z-index:1;width:100%;height:clamp(320px,43vw,500px);object-fit:cover;border:9px solid #fff;box-shadow:0 18px 40px #54223820;transform:rotate(-3deg);border-radius:4px}
+.photo-story.reverse .photo-stack img{transform:rotate(3deg)}
+.story-copy{max-width:450px}
+.story-copy .number{font-family:"Great Vibes",cursive;font-size:36px;color:var(--rose)}
+.story-copy h3{font-size:clamp(30px,4vw,43px);line-height:1.15;color:var(--wine);font-weight:500;margin:8px 0 15px}
+.story-copy p{font-size:14px;line-height:2;color:#806773}
+.tagline{font-family:"Playfair Display",serif;font-style:italic;color:var(--berry);font-size:20px;line-height:1.55;margin-top:18px}
+.gallery-section{background:linear-gradient(180deg,#f8e9e9,#fffaf5)}
+.gallery{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:16px}
+.gallery-item{position:relative;background:#fff;padding:9px 9px 38px;box-shadow:0 10px 25px #54223816;cursor:pointer;transition:transform .35s;min-width:0}
+.gallery-item:nth-child(odd){transform:rotate(-2.5deg)}
+.gallery-item:nth-child(even){transform:rotate(2.5deg)}
+.gallery-item:hover{transform:rotate(0) scale(1.035);z-index:2}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery-item .caption{position:absolute;bottom:8px;left:5px;right:5px;text-align:center;font-family:"Great Vibes",cursive;font-size:20px;color:var(--berry);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gallery-item.tall{grid-row:span 2}
+.gallery-item.wide{grid-column:span 2}
+.gallery-note{text-align:center;font-family:"Playfair Display",serif;font-style:italic;color:#936879;margin:30px auto 0;font-size:18px}
+.words{background:#fff}
+.message-grid{max-width:1000px;margin:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.note{background:#fffaf7;border:1px solid #f0dfe0;border-radius:16px;padding:25px;box-shadow:0 8px 25px #64243f08}
+.note .icon{font-size:23px;margin-bottom:12px}
+.note p{font-family:"Playfair Display",serif;font-size:16px;line-height:1.8;color:#76525f;margin:0}
+.note small{display:block;margin-top:14px;color:#b27b8c;letter-spacing:.12em;text-transform:uppercase;font-size:9px}
+.cake-section{background:#612a43;color:#fff;text-align:center;position:relative;overflow:hidden}
+.cake-section h2{color:#fff}
+.cake-section .section-head p{color:#f2dce2}
+.cake{font-size:88px;margin:8px 0 15px;filter:drop-shadow(0 12px 12px #2b102055);cursor:pointer;display:inline-block;transition:transform .2s}
+.cake:active{transform:scale(.92)}
+.candle-tip{font-size:12px;color:#f7dce5;margin-bottom:22px}
+.final-section{background:linear-gradient(135deg,#f6e2e5,#fff9f3);text-align:center;padding:90px 20px}
+.final-frame{width:min(78vw,390px);margin:32px auto 28px;background:white;padding:12px 12px 48px;box-shadow:0 20px 55px #54223824;transform:rotate(-2deg);position:relative}
+.final-frame img{width:100%;height:clamp(340px,90vw,470px);object-fit:cover;display:block}
+.final-frame .frame-caption{position:absolute;bottom:10px;left:0;right:0;font-family:"Great Vibes",cursive;font-size:29px;color:var(--berry)}
+.final-copy{max-width:650px;margin:0 auto;color:#795c65;line-height:2;font-size:14px}
+.final-copy .script{font-family:"Great Vibes",cursive;font-size:43px;color:var(--berry);line-height:1.3;margin-top:24px}
+.final-letter{display:none;max-width:650px;margin:28px auto 0;padding:28px;background:#fff;border:1px solid #efd8dc;border-radius:18px;line-height:2;color:#76525f;animation:rise .7s ease}
+.final-letter h3{font-size:31px;font-weight:500;color:var(--wine);margin:0 0 12px}
+footer{text-align:center;padding:42px 20px;background:#542238;color:#f7e5e9}
+footer .script{font-family:"Great Vibes",cursive;font-size:34px}
+footer small{display:block;margin-top:10px;font-size:9px;letter-spacing:.15em;color:#dfbdc7}
+.lightbox{display:none;position:fixed;inset:0;background:#1b0b12ed;z-index:60;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(92vw,900px);max-height:85vh;object-fit:contain;border-radius:8px}
+.close{position:absolute;top:18px;right:22px;background:#ffffff20;color:#fff;border:1px solid #ffffff50;border-radius:50%;width:42px;height:42px;font-size:23px;cursor:pointer}
+.heart-float{position:fixed;bottom:-30px;z-index:4;pointer-events:none;animation:floatUp linear forwards}
+@keyframes pulse{50%{transform:scale(1.18)}}
+@keyframes twinkle{50%{opacity:.3;transform:rotate(18deg) scale(.9)}}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+ section{padding:65px 16px}
+ .hero{padding:50px 15px}
+ .polaroid{width:40vw;padding:7px 7px 29px}
+ .polaroid img{height:clamp(170px,48vw,230px)}
+ .polaroid span{font-size:18px}
+ .photo-story{grid-template-columns:1fr;gap:25px}
+ .photo-story.reverse .photo-stack{order:0}
+ .story-copy{text-align:center;margin:auto}
+ .photo-stack{width:min(88%,420px)}
+ .photo-stack img{height:clamp(340px,105vw,470px)}
+ .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px;gap:12px}
+ .gallery-item{padding:7px 7px 33px}
+ .gallery-item .caption{font-size:18px}
+ .message-grid{grid-template-columns:1fr}
+ .final-frame{width:min(82vw,360px)}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<!-- OPENING: photo1 and photo7 -->
+<header class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">A little surprise, made with all my heart</div>
+  <h1>Happy Birthday,<br><em>My Beautiful Girl</em> ♡</h1>
+  <p class="hero-sub">If I could wrap up every reason I love you and give it to you today, it still wouldn't be enough. So I made you a little place filled with memories instead.</p>
+  <div class="hero-photos">
+   <div class="polaroid"><img src="images/photo1.jpeg" alt="Your beautiful portrait"><span>Simply stunning</span></div>
+   <div class="polaroid"><img src="images/photo7.jpeg" alt="Your birthday portrait"><span>My favourite smile</span></div>
+  </div>
+  <div class="hero-heart">♡</div>
+  <button class="primary" onclick="beginJourney()">Come, see our little story ✨</button>
+  <div class="scroll-note">15 PHOTOS · A MILLION FEELINGS · JUST FOR YOU</div>
+ </div>
+</header>
+
+<!-- SECTION 1: portraits and quiet details -->
+<section class="chapter">
+ <div class="section-head"><div class="eyebrow">01 · The way I see you</div><h2>Beautiful in every little way</h2><p>Not just in the pictures — in the little things you do, the way you smile, and the warmth you bring wherever you go.</p></div>
+ <div class="photo-story">
+  <div class="photo-stack"><img src="images/photo6.jpeg" alt="A quiet moment with a flower"></div>
+  <div class="story-copy"><div class="number">A little poetry</div><h3>You make the world feel softer.</h3><p>There's something about the way you notice tiny beautiful things. I hope you always keep that gentle magic in you.</p><div class="tagline">“Even the flowers seem to pause when you smile.”</div></div>
+ </div>
+ <div class="photo-story reverse">
+  <div class="photo-stack"><img src="images/photo8.jpeg" alt="A peaceful garden moment"></div>
+  <div class="story-copy"><div class="number">My favourite view</div><h3>Happiness looks a lot like you.</h3><p>Some pictures don't need a pose or a perfect moment. They just capture a little piece of what makes you, you.</p><div class="tagline">“If peace had a picture, I think it would look like this.”</div></div>
+ </div>
+</section>
+
+<!-- SECTION 2: couple memories -->
+<section class="gallery-section">
+ <div class="section-head"><div class="eyebrow">02 · Us, being us</div><h2>My favourite kind of together</h2><p>Different days, different outfits, same favourite person. These are the moments I wish I could press pause on.</p></div>
+ <div class="gallery">
+  <div class="gallery-item tall"><img src="images/photo2.jpeg" alt="A close, affectionate moment"><div class="caption">A little world of our own</div></div>
+  <div class="gallery-item"><img src="images/photo3.jpeg" alt="A day together"><div class="caption">Right where I belong</div></div>
+  <div class="gallery-item wide"><img src="images/photo4.jpeg" alt="A birthday celebration together"><div class="caption">Celebrating you is my favourite</div></div>
+  <div class="gallery-item"><img src="images/photo5.jpeg" alt="A portrait with colourful wings"><div class="caption">My angel, always</div></div>
+  <div class="gallery-item tall"><img src="images/photo11.jpeg" alt="A sweet moment together"><div class="caption">The way you look at me</div></div>
+  <div class="gallery-item"><img src="images/photo13.jpeg" alt="Sitting together on the steps"><div class="caption">Every step, with you</div></div>
+  <div class="gallery-item"><img src="images/photo14.jpeg" alt="A black and white couple portrait"><div class="caption">A timeless kind of love</div></div>
+ </div>
+ <p class="gallery-note">“I don't need a perfect day. I just need a little time with you.”</p>
+</section>
+
+<!-- SECTION 3: more of her favourite portraits -->
+<section class="chapter">
+ <div class="section-head"><div class="eyebrow">03 · The little details</div><h2>Every version of you</h2><p>Every look, every smile, every candid second — somehow you keep becoming my favourite.</p></div>
+ <div class="photo-story">
+  <div class="photo-stack"><img src="images/photo9.jpeg" alt="A beautiful candid garden portrait"></div>
+  <div class="story-copy"><div class="number">Caught in a moment</div><h3>Never stop being this lovely.</h3><p>I hope you get to see yourself through my eyes at least once. You'd understand why I find beauty in the smallest things about you.</p><div class="tagline">“You turn ordinary moments into the ones I remember.”</div></div>
+ </div>
+ <div class="photo-story reverse">
+  <div class="photo-stack"><img src="images/photo12.jpeg" alt="Holding roses and smiling"></div>
+  <div class="story-copy"><div class="number">A rose for my rose</div><h3>Flowers are lovely. You're lovelier.</h3><p>If I could, I'd bring you flowers on every ordinary day — not because it's an occasion, but because you deserve little reminders that you're adored.</p><div class="tagline">“A thousand roses, and still none as lovely as you.”</div></div>
+ </div>
+</section>
+
+<!-- SECTION 4: birthday memory -->
+<section class="gallery-section">
+ <div class="section-head"><div class="eyebrow">04 · Your special day</div><h2>More candles, more wishes, more joy</h2><p>May every birthday bring you closer to the dreams you keep quietly in your heart.</p></div>
+ <div class="gallery" style="max-width:760px;grid-template-columns:repeat(2,1fr);grid-auto-rows:260px">
+  <div class="gallery-item" style="transform:rotate(-3deg)"><img src="images/photo10.jpeg" alt="Holding a birthday cake"><div class="caption">Make a wish, birthday girl</div></div>
+  <div class="gallery-item" style="transform:rotate(3deg)"><img src="images/photo7.jpeg" alt="Smiling birthday portrait"><div class="caption">Your smile is the celebration</div></div>
+ </div>
+</section>
+
+<!-- SECTION 5: messages -->
+<section class="words">
+ <div class="section-head"><div class="eyebrow">05 · From my heart</div><h2>A few things I hope you always know</h2><p>Not just birthday words. Little reminders for every ordinary day, too.</p></div>
+ <div class="message-grid">
+  <article class="note"><div class="icon">🏡</div><p>In a world that moves way too fast, coming home to you is still my favourite part of every single day. Happy Birthday to my safe place, my best friend, and the love of my life.</p><small>My safe place</small></article>
+  <article class="note"><div class="icon">🌷</div><p>Thank you for being my calm in the chaos, my loudest cheerleader, and the best decision I ever made. Another year of you making life more beautiful.</p><small>My biggest blessing</small></article>
+  <article class="note"><div class="icon">💞</div><p>I don't need a special occasion to remind me how lucky I am, but today I get to celebrate my favourite human out loud. Here's to loving you louder every year.</p><small>My favourite human</small></article>
+  <article class="note"><div class="icon">♾️</div><p>If I had to do life all over again, I'd find you sooner just so I could love you longer. I'd still choose you, in every lifetime.</p><small>My forever</small></article>
+  <article class="note"><div class="icon">🌙</div><p>You are my favourite notification, my favourite conversation, and my favourite reason to look forward to tomorrow.</p><small>My favourite hello</small></article>
+  <article class="note"><div class="icon">✨</div><p>I hope life gives you a million reasons to smile. And whenever it doesn't, I hope I'm always there to remind you how loved you are.</p><small>Always cheering for you</small></article>
+ </div>
+</section>
+
+<!-- FINAL PAGE: photo15 of both together -->
+<section class="final-section">
+ <div class="eyebrow">06 · And if I had one more thing to say</div>
+ <h2>In every lifetime, still you.</h2>
+ <div class="final-frame">
+  <img src="images/photo15.jpeg" alt="A loving moment together">
+  <div class="frame-caption">My today, my tomorrow, my always ♡</div>
+ </div>
+ <div class="final-copy">
+  <p>Out of all the people in this world, somehow I got lucky enough to find you. If I had to choose all over again, in every story and every lifetime, I'd still look for you.</p>
+  <p>May this year be gentle with your heart, generous with your dreams, and full of moments that make you smile that beautiful smile.</p>
+  <div class="script">Happy Birthday, my love. I choose you. Always. ❤️</div>
+ </div>
+ <button class="primary" style="margin-top:25px" onclick="openLetter()">Open my last little note 💌</button>
+ <div class="final-letter" id="letter">
+  <h3>My Forever Person</h3>
+  I may not be able to promise you a perfect life, but I promise to keep choosing you, supporting you, laughing with you, and loving you through every version of life.<br><br>
+  I want to celebrate not just your birthdays, but every little achievement, every random smile, every silly moment, and every dream you chase.<br><br>
+  Thank you for being YOU. You are my safe place, my favourite person, and one of the best parts of my life.<br><br>
+  Happy Birthday, my girl. I love you endlessly.
+  <div class="script" style="font-size:32px;color:#873d5b;margin-top:14px">Forever yours…</div>
+ </div>
+</section>
+
+<footer><div class="script">Made with all my love, just for you ♡</div><small>15 PHOTOS · A MILLION FEELINGS · ALWAYS YOU</small></footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()"><button class="close" aria-label="Close photo">×</button><img id="lightboxImage" src="" alt="Expanded memory" onclick="event.stopPropagation()"></div>
+
+<script>
+const canvas=document.getElementById('confetti'),ctx=canvas.getContext('2d');let bits=[],running=false;
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}resize();addEventListener('resize',resize);
+function burst(n=180){const colors=['#f4c4cf','#c47b91','#e6bd7a','#fff7ed','#9c4665'];for(let i=0;i<n;i++)bits.push({x:innerWidth/2+(Math.random()-.5)*180,y:innerHeight*.25+(Math.random()-.5)*80,vx:(Math.random()-.5)*8,vy:Math.random()*-8-2,g:.13,size:Math.random()*7+3,rot:Math.random()*6,vr:(Math.random()-.5)*.2,color:colors[Math.floor(Math.random()*colors.length)],life:160});if(!running){running=true;draw()}}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);bits=bits.filter(b=>b.life-->0&&b.y<innerHeight+30);bits.forEach(b=>{b.vy+=b.g;b.x+=b.vx;b.y+=b.vy;b.rot+=b.vr;ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.rot);ctx.fillStyle=b.color;ctx.fillRect(-b.size/2,-b.size/2,b.size,b.size*.65);ctx.restore()});if(bits.length)requestAnimationFrame(draw);else running=false}
+function beginJourney(){burst(260);document.querySelector('.chapter').scrollIntoView({behavior:'smooth'})}
+function openLetter(){const el=document.getElementById('letter');el.style.display='block';burst(220);el.scrollIntoView({behavior:'smooth',block:'center'})}
+document.querySelectorAll('.gallery-item img').forEach(img=>img.addEventListener('click',()=>{document.getElementById('lightboxImage').src=img.src;document.getElementById('lightbox').classList.add('open')}));
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open')}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+function floatingHeart(){const el=document.createElement('span');el.className='heart-float';el.textContent=['♡','♥','✦','💕'][Math.floor(Math.random()*4)];el.style.left=Math.random()*100+'vw';el.style.fontSize=(14+Math.random()*18)+'px';el.style.color=['#c47b91','#d7a3a9','#c99b62'][Math.floor(Math.random()*3)];el.style.animationDuration=(6+Math.random()*5)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),11500)}
+setInterval(floatingHeart,1000);
+</script>
+</body>
+</html>
