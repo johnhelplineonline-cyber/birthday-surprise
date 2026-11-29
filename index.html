@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -151,6 +152,7 @@ section {
   border: 1px solid #eaa1b322;
   box-shadow: 0 0 100px #c54c7530;
   animation: pulse 5s infinite alternate;
+  pointer-events: none;
 }
 
 @keyframes pulse {
@@ -173,7 +175,7 @@ section {
   font-weight: 400;
   position: relative;
   z-index: 3;
-  margin: 25px 0;
+  margin: 30px 0;
 }
 
 .hero h1 span {
@@ -329,7 +331,7 @@ section {
   font-size: 14px;
 }
 
-/* GALLERY */
+/* ANIMATED PHOTO COLLAGE */
 
 .gallery-section {
   background: #10090e;
@@ -340,7 +342,7 @@ section {
   font-family: 'Playfair Display', serif;
   font-size: clamp(45px, 7vw, 90px);
   font-weight: 400;
-  margin-bottom: 60px;
+  margin-bottom: 75px;
 }
 
 .gallery-title em { color: var(--pink); }
@@ -348,32 +350,55 @@ section {
 .gallery-15 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  gap: 65px 35px;
   align-items: center;
+  padding: 25px 10px 70px;
 }
 
 .photo {
   position: relative;
-  overflow: hidden;
-  height: 420px;
-  border-radius: 8px;
-  background: #321925;
+  height: 390px;
+  padding: 12px 12px 58px;
+  background: #f9e9ec;
+  border-radius: 5px;
+  overflow: visible;
+  box-shadow: 0 15px 40px #00000070;
+  transform: rotate(var(--tilt, 0deg));
+  transition:
+    transform .6s cubic-bezier(.2,.8,.2,1),
+    box-shadow .6s ease;
+  animation: photoFloat 5s ease-in-out infinite;
 }
 
-.photo:nth-child(3n+2) { margin-top: 45px; }
-.photo:nth-child(3n) { margin-top: -20px; }
+.photo:nth-child(6n+1) { --tilt: -5deg; }
+.photo:nth-child(6n+2) { --tilt: 4deg; }
+.photo:nth-child(6n+3) { --tilt: -3deg; }
+.photo:nth-child(6n+4) { --tilt: 5deg; }
+.photo:nth-child(6n+5) { --tilt: -4deg; }
+.photo:nth-child(6n) { --tilt: 3deg; }
+
+.photo:nth-child(even) {
+  animation-delay: -2s;
+}
+
+.photo:hover {
+  transform: rotate(0deg) scale(1.07) translateY(-12px);
+  box-shadow: 0 30px 65px #000000aa;
+  z-index: 10;
+  animation-play-state: paused;
+}
 
 .photo img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 1.2s ease, filter 1s ease;
-  filter: saturate(.8);
+  border-radius: 2px;
+  transition: transform .7s ease;
 }
 
 .photo:hover img {
-  transform: scale(1.12);
-  filter: saturate(1.2);
+  transform: scale(1.025);
 }
 
 .photo-caption {
@@ -381,10 +406,20 @@ section {
   bottom: 0;
   left: 0;
   width: 100%;
-  padding: 35px 20px 20px;
-  background: linear-gradient(transparent, #10090edb);
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #482333;
+  background: #f9e9ec;
   font-family: 'Playfair Display', serif;
-  font-size: 20px;
+  font-size: 19px;
+  text-align: center;
+}
+
+@keyframes photoFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
 }
 
 /* POETRY SECTIONS */
@@ -417,9 +452,7 @@ section {
   overflow: hidden;
   background: transparent;
   border: 1px solid #eaa1b355;
-  box-shadow:
-    0 20px 70px #00000070,
-    0 0 45px #c54c7530;
+  box-shadow: 0 20px 70px #00000070, 0 0 45px #c54c7530;
 }
 
 .story-image-frame img {
@@ -639,9 +672,7 @@ section {
   padding: 12px;
   background: #fff0f4;
   border-radius: 5px;
-  box-shadow:
-    0 0 60px #ff6caa55,
-    0 20px 70px #00000080;
+  box-shadow: 0 0 60px #ff6caa55, 0 20px 70px #00000080;
 }
 
 .photo-frame img {
@@ -757,13 +788,17 @@ footer {
 
   .gallery-15 {
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    gap: 45px 18px;
   }
 
-  .gallery-15 .photo,
-  .gallery-15 .photo:nth-child(n) {
-    height: 260px;
-    margin-top: 0;
+  .photo {
+    height: 270px;
+    padding: 8px 8px 48px;
+  }
+
+  .photo-caption {
+    height: 48px;
+    font-size: 14px;
   }
 
   .love-story {
@@ -790,14 +825,19 @@ footer {
 }
 
 @media(max-width:420px) {
-  .gallery-15 { grid-template-columns: 1fr; }
+  .gallery-15 {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
 
-  .gallery-15 .photo {
-    height: 350px !important;
+  .photo {
+    height: 380px;
+    max-width: 330px;
+    width: 100%;
+    margin: auto;
   }
 
   .surprise-photo { max-width: 340px; }
-
   .hero h1 { font-size: 55px; }
 }
 </style>
@@ -830,7 +870,7 @@ footer {
   <source src="music.mp3" type="audio/mpeg">
 </audio>
 
-<!-- HERO WITH CIRCULAR PHOTO -->
+<!-- HERO -->
 
 <section class="hero" id="home">
 
@@ -903,74 +943,79 @@ footer {
 
   <div class="gallery-15">
 
-    <div class="photo reveal">
-      <img src="image1.jpeg" alt="Memory 1">
+    <div class="photo">
+      <img src="photo1.jpeg" alt="Memory 1">
       <div class="photo-caption">Beautiful moments ♡</div>
     </div>
 
-    <div class="photo reveal">
-      <img src="image2.jpeg" alt="Memory 2">
+    <div class="photo">
+      <img src="photo2.jpeg" alt="Memory 2">
       <div class="photo-caption">Little happiness.</div>
     </div>
 
-    <div class="photo reveal">
-      <img src="image3.jpeg" alt="Memory 3">
+    <div class="photo">
+      <img src="photo3.jpeg" alt="Memory 3">
       <div class="photo-caption">Forever memories.</div>
     </div>
 
-    <div class="photo reveal">
-      <img src="image4.jpeg" alt="Memory 4">
+    <div class="photo">
+      <img src="photo4.jpeg" alt="Memory 4">
       <div class="photo-caption">A moment to remember.</div>
     </div>
 
-    <div class="photo reveal">
-      <img src="image5.jpeg" alt="Memory 5">
+    <div class="photo">
+      <img src="photo5.jpeg" alt="Memory 5">
       <div class="photo-caption">Simply magical.</div>
     </div>
 
-    <div class="photo reveal">
-      <img src="image6.jpeg" alt="Memory 6">
+    <div class="photo">
+      <img src="photo6.jpeg" alt="Memory 6">
       <div class="photo-caption">My favourite moments.</div>
     </div>
 
-    <div class="photo reveal">
-      <img src="image7.jpeg" alt="Memory 7">
+    <div class="photo">
+      <img src="photo7.jpeg" alt="Memory 7">
       <div class="photo-caption">Little things, big feelings.</div>
     </div>
 
-    <div class="photo reveal">
-      <img src="image8.jpeg" alt="Memory 8">
+    <div class="photo">
+      <img src="photo8.jpeg" alt="Memory 8">
       <div class="photo-caption">A little piece of happiness.</div>
     </div>
 
-    <div class="photo reveal">
-      <img src="image9.jpeg" alt="Memory 9">
+    <div class="photo">
+      <img src="photo9.jpeg" alt="Memory 9">
       <div class="photo-caption">Beautifully unforgettable.</div>
     </div>
 
-    <div class="photo reveal">
-      <img src="image10.jpeg" alt="Memory 10">
+    <div class="photo">
+      <img src="photo10.jpeg" alt="Memory 10">
       <div class="photo-caption">Moments like these.</div>
     </div>
 
-    <div class="photo reveal">
-      <img src="image11.jpeg" alt="Memory 11">
+    <div class="photo">
+      <img src="photo11.jpeg" alt="Memory 11">
       <div class="photo-caption">Forever in my heart.</div>
     </div>
 
-    <div class="photo reveal">
-      <img src="image12.jpeg" alt="Memory 12">
+    <div class="photo">
+      <img src="photo12.jpeg" alt="Memory 12">
       <div class="photo-caption">Pure happiness.</div>
     </div>
 
-    <div class="photo reveal">
-      <img src="image13.jpeg" alt="Memory 13">
+    <div class="photo">
+      <img src="photo13.jpeg" alt="Memory 13">
       <div class="photo-caption">A beautiful memory.</div>
     </div>
 
-    <div class="photo reveal">
-      <img src="image14.jpeg" alt="Memory 14">
+    <div class="photo">
+      <img src="photo14.jpeg" alt="Memory 14">
       <div class="photo-caption">More reasons to smile.</div>
+    </div>
+
+    <div class="photo">
+      <img src="photo15.jpeg" alt="Memory 15">
+      <div class="photo-caption">My special favourite ♡</div>
     </div>
 
   </div>
@@ -1168,7 +1213,7 @@ footer {
   <div class="surprise-photo" id="surprisePhoto">
 
     <div class="photo-frame">
-      <img src="image15.jpeg" alt="A special memory of Karishma">
+      <img src="photo15.jpeg" alt="A special memory of Karishma">
     </div>
 
     <h3>My favourite surprise ❤️</h3>
@@ -1300,7 +1345,7 @@ gsap.utils.toArray(".photo img").forEach((img) => {
 
   gsap.fromTo(img,
 
-    { scale: 1.25 },
+    { scale: 1.15 },
 
     {
       scale: 1,
@@ -1312,6 +1357,39 @@ gsap.utils.toArray(".photo img").forEach((img) => {
         end: "bottom top",
         scrub: 1
       }
+    }
+
+  );
+
+});
+
+/* PHOTO COLLAGE ENTRANCE ANIMATION */
+
+gsap.utils.toArray(".photo").forEach((photo, index) => {
+
+  gsap.fromTo(photo,
+
+    {
+      opacity: 0,
+      y: 100,
+      rotation: index % 2 === 0 ? -12 : 12,
+      scale: .8
+    },
+
+    {
+      opacity: 1,
+      y: 0,
+      rotation: 0,
+      scale: 1,
+      duration: 1.2,
+      ease: "back.out(1.5)",
+
+      scrollTrigger: {
+        trigger: photo,
+        start: "top 90%",
+        toggleActions: "play none none reverse"
+      }
+
     }
 
   );
@@ -1342,6 +1420,7 @@ gsap.utils.toArray(".story-image-frame").forEach((frame) => {
         start: "top 85%",
         toggleActions: "play none none reverse"
       }
+
     }
 
   );
