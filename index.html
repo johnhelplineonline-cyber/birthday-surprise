@@ -4,1151 +4,1724 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#542238">
-<title>Happy Birthday, Karishma ♡</title>
+<title>For Karishma ❤️</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:wght@300;400;500;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 
 <style>
-:root{
- --wine:#542238;
- --berry:#873d5b;
- --rose:#c47b91;
- --blush:#f8e9e9;
- --cream:#fffaf5;
- --ink:#482b35;
- --gold:#cda56f;
+:root {
+  --bg: #10090e;
+  --pink: #f5a9bd;
+  --white: #fff5f5;
+  --muted: #bda9b1;
+  --red: #b52b55;
 }
-
-*{box-sizing:border-box}
 
-html{scroll-behavior:smooth}
-
-body{
- margin:0;
- background:var(--cream);
- color:var(--ink);
- font-family:"DM Sans",sans-serif;
- overflow-x:hidden;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-button{font:inherit}
+html { scroll-behavior: auto; }
 
-#confetti{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- pointer-events:none;
- z-index:50;
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
 }
 
-.hero{
- min-height:100svh;
- padding:55px 20px 65px;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- position:relative;
- overflow:hidden;
- background:radial-gradient(ellipse at 50% 35%,#fff 0%,#f9e9e9 50%,#eacbd2 100%);
+::selection {
+  background: var(--pink);
+  color: #160810;
 }
 
-.hero:before,.hero:after{
- content:"✦";
- position:absolute;
- color:#c99b6260;
- font-size:clamp(100px,20vw,230px);
- animation:twinkle 5s ease-in-out infinite;
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #10090e;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 18px;
 }
 
-.hero:before{top:2%;left:4%}
-.hero:after{right:4%;bottom:2%;animation-delay:1.7s}
-
-.hero-inner{
- width:min(100%,950px);
- position:relative;
- z-index:1;
+.loader-heart {
+  font-size: 45px;
+  animation: heartbeat 1s infinite;
 }
+
+#loader p {
+  letter-spacing: 5px;
+  font-size: 10px;
+  color: var(--pink);
+}
 
-.eyebrow{
- text-transform:uppercase;
- letter-spacing:.25em;
- font-size:10px;
- color:var(--berry);
- font-weight:700;
+@keyframes heartbeat {
+  50% { transform: scale(1.3); }
 }
 
-h1,h2,h3,.script{
- font-family:"Playfair Display",serif;
+canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
 }
 
-h1{
- font-size:clamp(48px,9vw,94px);
- line-height:1.04;
- margin:17px 0 10px;
- color:var(--wine);
- font-weight:600;
+.noise {
+  position: fixed;
+  inset: 0;
+  opacity: .035;
+  pointer-events: none;
+  z-index: 10;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
 }
 
-h1 em{color:var(--berry);font-weight:500}
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 7%;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  color: var(--pink);
+  font-size: 23px;
+  font-style: italic;
+}
+
+.nav-right {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.music-btn {
+  border: 1px solid #704353;
+  padding: 10px 16px;
+  border-radius: 30px;
+  color: var(--pink);
+  background: transparent;
+  cursor: pointer;
+}
+
+section {
+  position: relative;
+  min-height: 100vh;
+  padding: 120px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero {
+  height: 100vh;
+  text-align: center;
+  align-items: center;
+  overflow: hidden;
+  padding-top: 150px;
+  background:
+    radial-gradient(ellipse at 50% 55%, #552037 0%, #24101d 35%, #10090e 75%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  border: 1px solid #eaa1b322;
+  box-shadow: 0 0 100px #c54c7530;
+  animation: pulse 5s infinite alternate;
+}
+
+@keyframes pulse {
+  to { transform: scale(1.4); opacity: .2; }
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 6px;
+  color: var(--pink);
+  text-transform: uppercase;
+  position: relative;
+  z-index: 3;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(55px, 11vw, 145px);
+  line-height: .95;
+  font-weight: 400;
+  position: relative;
+  z-index: 3;
+  margin: 30px 0;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--pink);
+  font-style: italic;
+}
+
+.hero-sub {
+  color: #d7bdc7;
+  font-size: 14px;
+  letter-spacing: 2px;
+  position: relative;
+  z-index: 3;
+}
+
+.enter-btn {
+  position: relative;
+  z-index: 3;
+  margin-top: 45px;
+  padding: 17px 35px;
+  border: 1px solid var(--pink);
+  border-radius: 50px;
+  background: transparent;
+  color: white;
+  letter-spacing: 2px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: .4s;
+}
+
+.enter-btn:hover {
+  background: var(--pink);
+  color: #180a11;
+  transform: scale(1.08);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 35px;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: #cbaab8;
+}
+
+.scroll-indicator::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 40px;
+  background: var(--pink);
+  margin: 15px auto 0;
+  animation: scrollline 1.5s infinite;
+}
+
+@keyframes scrollline {
+  from { transform: scaleY(0); transform-origin: top; }
+  to { transform: scaleY(1); transform-origin: top; }
+}
+
+.intro {
+  text-align: center;
+  align-items: center;
+  background: #160c13;
+}
+
+.small-label {
+  color: var(--pink);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 35px;
+}
+
+.intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 7vw, 85px);
+  font-weight: 400;
+  line-height: 1.2;
+  max-width: 950px;
+}
+
+.intro h2 em {
+  color: var(--pink);
+}
+
+.intro p {
+  max-width: 530px;
+  line-height: 2;
+  color: var(--muted);
+  margin-top: 35px;
+  font-size: 14px;
+}
 
-.hero-sub{
- max-width:570px;
- margin:0 auto 24px;
- color:#795c65;
- line-height:1.85;
- font-size:14px;
+/* POETRY SECTIONS — ORIGINAL DARK BURGUNDY BACKGROUND */
+
+.poetry-section {
+  min-height: 100vh;
+  padding: 130px 9%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(35px, 7vw, 100px);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 15% 50%, #55203755 0%, transparent 55%),
+    #10090e;
 }
 
-.hero-photos{
- display:flex;
- justify-content:center;
- align-items:center;
- gap:clamp(10px,3vw,28px);
- margin:25px auto 30px;
+.poetry-section.poetry-two {
+  background:
+    radial-gradient(ellipse at 85% 50%, #55203755 0%, transparent 55%),
+    #160c13;
 }
 
-.polaroid{
- background:#fff;
- padding:10px 10px 35px;
- box-shadow:0 16px 38px #54223824;
- border-radius:3px;
- position:relative;
- width:min(36vw,245px);
- transform:rotate(-7deg);
- transition:transform .4s;
+.poetry-image-wrap {
+  position: relative;
+  height: min(68vw, 620px);
+  min-height: 390px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #321925;
+  box-shadow: 0 25px 90px #0008, 0 0 55px #c54c7520;
 }
 
-.polaroid:nth-child(2){
- transform:rotate(7deg) translateY(14px);
+.poetry-image-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid #f5a9bd55;
+  z-index: 2;
+  pointer-events: none;
 }
 
-.polaroid:hover{transform:rotate(0) translateY(-7px)}
+.poetry-image {
+  width: 100%;
+  height: 115%;
+  position: absolute;
+  top: -7.5%;
+  left: 0;
+  object-fit: cover;
+  filter: saturate(.85);
+  will-change: transform;
+}
 
-.polaroid img{
- width:100%;
- height:clamp(180px,29vw,285px);
- object-fit:cover;
- display:block;
+.poetry-copy {
+  position: relative;
+  z-index: 3;
+  max-width: 570px;
 }
 
-.polaroid span{
- position:absolute;
- bottom:9px;
- left:5px;
- right:5px;
- font-family:"Great Vibes",cursive;
- font-size:22px;
- color:var(--berry);
+.poetry-index {
+  color: var(--pink);
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-bottom: 25px;
+  text-transform: uppercase;
 }
 
-.primary,.secondary{
- border:0;
- border-radius:999px;
- padding:14px 24px;
- cursor:pointer;
- transition:.25s;
+.poetry-copy h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(34px, 4.4vw, 62px);
+  line-height: 1.15;
+  margin-bottom: 30px;
 }
 
-.primary{
- background:var(--wine);
- color:white;
- box-shadow:0 10px 28px #64243f30;
+.poetry-copy h2 em {
+  color: var(--pink);
 }
 
-.primary:hover,.secondary:hover{transform:translateY(-3px)}
+.poetry-rule {
+  width: 65px;
+  height: 1px;
+  background: var(--pink);
+  box-shadow: 0 0 18px #f5a9bd88;
+  margin: 28px 0;
+}
 
-.secondary{
- background:#fff7f5;
- color:var(--wine);
- border:1px solid #e8cbd1;
+.poetry-verse {
+  color: #fff0f3;
+  font-family: 'Noto Serif Devanagari', 'Playfair Display', serif;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 2;
 }
 
-.hero-heart{
- font-size:25px;
- margin:4px 0 15px;
- animation:pulse 1.7s infinite;
+.poetry-note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+  max-width: 430px;
 }
 
-.scroll-note{
- margin-top:30px;
- font-size:9px;
- letter-spacing:.2em;
- color:#9d7580;
+.poetry-copy,
+.poetry-image-wrap {
+  will-change: transform, opacity;
 }
 
-section{padding:82px 20px}
+/* GALLERY */
 
-/* All story sections use the website's main background */
-.chapter,
-.photo-story,
-.gallery-section,
-.words,
-.final-section{
- background:transparent;
+.gallery-section {
+  background: #10090e;
+  overflow: hidden;
 }
 
-.section-head{
- text-align:center;
- max-width:720px;
- margin:0 auto 38px;
+.gallery-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 7vw, 90px);
+  font-weight: 400;
+  margin-bottom: 60px;
 }
 
-.section-head .eyebrow{margin-bottom:11px}
+.gallery-title em { color: var(--pink); }
 
-h2{
- font-size:clamp(37px,7vw,59px);
- color:var(--wine);
- font-weight:500;
- margin:0 0 13px;
+.gallery-15 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: center;
 }
 
-.section-head p{
- color:#806773;
- line-height:1.85;
- font-size:13px;
+.photo {
+  position: relative;
+  overflow: hidden;
+  height: 420px;
+  border-radius: 8px;
+  background: #321925;
 }
 
-.photo-story{
- max-width:1080px;
- margin:0 auto;
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:clamp(28px,6vw,75px);
- align-items:center;
- padding:45px 0;
+.photo:nth-child(3n+2) {
+  margin-top: 45px;
 }
-
-.photo-story.reverse .photo-stack{order:2}
 
-.photo-stack{
- position:relative;
- width:min(100%,450px);
- margin:auto;
- padding:0 18px 18px 0;
+.photo:nth-child(3n) {
+  margin-top: -20px;
 }
 
-.photo-stack:before{
- content:"";
- position:absolute;
- inset:18px 0 0 18px;
- border:1px solid #d9b6bd;
- border-radius:5px;
- transform:rotate(4deg);
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s ease, filter 1s ease;
+  filter: saturate(.8);
 }
 
-.photo-stack img{
- position:relative;
- z-index:1;
- width:100%;
- height:clamp(320px,43vw,500px);
- object-fit:cover;
- border:0;
- box-shadow:0 18px 40px #54223820;
- transform:rotate(-3deg);
- border-radius:8px;
+.photo:hover img {
+  transform: scale(1.12);
+  filter: saturate(1.2);
 }
 
-.photo-story.reverse .photo-stack img{transform:rotate(3deg)}
-
-.story-copy{
- max-width:450px;
+.photo-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 35px 20px 20px;
+  background: linear-gradient(transparent, #10090edb);
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
 }
 
-.story-copy .number{
- font-family:"Great Vibes",cursive;
- font-size:36px;
- color:var(--rose);
-}
+/* MEMORIES */
 
-.story-copy h3{
- font-size:clamp(30px,4vw,43px);
- line-height:1.15;
- color:var(--wine);
- font-weight:500;
- margin:8px 0 15px;
+.memories {
+  background: #21101a;
+  text-align: center;
+  align-items: center;
 }
 
-.story-copy p{
- font-size:14px;
- line-height:2;
- color:#806773;
+.memories h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 8vw, 100px);
+  font-weight: 400;
 }
 
-.tagline{
- font-family:"Playfair Display",serif;
- font-style:italic;
- color:var(--berry);
- font-size:20px;
- line-height:1.55;
- margin-top:18px;
-}
+.memories h2 em { color: var(--pink); }
 
-.shayari{
- font-family:"Noto Serif Devanagari",serif;
- font-size:clamp(19px,2.5vw,25px);
- color:var(--berry);
- line-height:2;
- margin-top:22px;
- text-align:left;
+.memory-text {
+  margin-top: 40px;
+  font-size: 15px;
+  line-height: 2.2;
+  max-width: 650px;
+  color: #d3bdc6;
 }
 
-.gallery-section{
- background:linear-gradient(180deg,#f8e9e9,#fffaf5);
+.memory-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 150px;
+  color: #f5a9bd18;
+  margin-top: 40px;
 }
 
-.gallery{
- max-width:1120px;
- margin:auto;
- display:grid;
- grid-template-columns:repeat(4,1fr);
- grid-auto-rows:210px;
- gap:16px;
-}
+/* LETTER */
 
-.gallery-item{
- position:relative;
- background:#fff;
- padding:9px 9px 38px;
- box-shadow:0 10px 25px #54223816;
- cursor:pointer;
- transition:transform .35s;
- min-width:0;
+.letter {
+  background: #f2dce1;
+  color: #321421;
+  text-align: center;
+  align-items: center;
 }
 
-.gallery-item:nth-child(odd){transform:rotate(-2.5deg)}
-.gallery-item:nth-child(even){transform:rotate(2.5deg)}
+.letter .small-label { color: #a33a5c; }
 
-.gallery-item:hover{
- transform:rotate(0) scale(1.035);
- z-index:2;
+.letter h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 8vw, 85px);
+  font-weight: 400;
 }
 
-.gallery-item img{
- width:100%;
- height:100%;
- object-fit:cover;
- display:block;
+.letter-card {
+  max-width: 730px;
+  margin-top: 50px;
+  padding: 55px;
+  background: #fff9f7;
+  box-shadow: 0 20px 80px #3d13251b;
+  border-radius: 5px;
+  text-align: left;
+  line-height: 2.2;
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
 }
 
-.gallery-item .caption{
- position:absolute;
- bottom:8px;
- left:5px;
- right:5px;
- text-align:center;
- font-family:"Great Vibes",cursive;
- font-size:20px;
- color:var(--berry);
- white-space:nowrap;
- overflow:hidden;
- text-overflow:ellipsis;
+.letter-card .signature {
+  display: block;
+  text-align: right;
+  color: #a33a5c;
+  margin-top: 35px;
+  font-style: italic;
+  font-size: 23px;
 }
 
-.gallery-item.tall{grid-row:span 2}
-.gallery-item.wide{grid-column:span 2}
+/* SECRET GIFT */
 
-.gallery-note{
- text-align:center;
- font-family:"Playfair Display",serif;
- font-style:italic;
- color:#936879;
- margin:30px auto 0;
- font-size:18px;
+.gift-section {
+  background:
+    radial-gradient(circle at center, #54213b 0%, #160b13 65%);
+  text-align: center;
+  align-items: center;
+  overflow: hidden;
 }
 
-.words{background:transparent}
+.gift-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 7vw, 80px);
+  font-weight: 400;
+}
 
-.message-grid{
- max-width:1000px;
- margin:auto;
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:16px;
+.surprise-subtitle {
+  margin-top: 20px;
+  color: #d6b6c4;
+  letter-spacing: 2px;
+  font-size: 13px;
 }
 
-.note{
- background:#fffaf7;
- border:1px solid #f0dfe0;
- border-radius:16px;
- padding:25px;
- box-shadow:0 8px 25px #64243f08;
+.gift-container {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 40px 0 20px;
+  width: 220px;
+  height: 200px;
 }
 
-.note .icon{font-size:23px;margin-bottom:12px}
+.gift {
+  position: relative;
+  z-index: 3;
+  font-size: 125px;
+  cursor: pointer;
+  animation: giftfloat 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px #ff75a5aa);
+  transition: .4s;
+}
 
-.note p{
- font-family:"Playfair Display",serif;
- font-size:16px;
- line-height:1.8;
- color:#76525f;
- margin:0;
+.gift:hover {
+  transform: scale(1.15);
 }
 
-.note small{
- display:block;
- margin-top:14px;
- color:#b27b8c;
- letter-spacing:.12em;
- text-transform:uppercase;
- font-size:9px;
+.gift-glow {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  background: #ff4d9430;
+  filter: blur(50px);
+  border-radius: 50%;
+  animation: pulse 2s infinite alternate;
 }
 
-.cake-section{
- background:#612a43;
- color:#fff;
- text-align:center;
- position:relative;
- overflow:hidden;
+@keyframes giftfloat {
+  50% { transform: translateY(-20px) rotate(5deg); }
 }
 
-.cake-section h2{color:#fff}
-.cake-section .section-head p{color:#f2dce2}
+.gift-instruction {
+  color: #f5a9bd;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
 
-.cake{
- font-size:88px;
- margin:8px 0 15px;
- filter:drop-shadow(0 12px 12px #2b102055);
- cursor:pointer;
- display:inline-block;
- transition:transform .2s;
+.surprise-photo {
+  display: none;
+  width: 100%;
+  max-width: 480px;
+  margin: 35px auto 0;
+  opacity: 0;
+  transform: scale(.3) rotate(-8deg);
 }
 
-.cake:active{transform:scale(.92)}
+.photo-frame {
+  padding: 12px;
+  background: #fff0f4;
+  border-radius: 5px;
+  box-shadow:
+    0 0 60px #ff6caa55,
+    0 20px 70px #00000080;
+}
 
-.candle-tip{
- font-size:12px;
- color:#f7dce5;
- margin-bottom:22px;
+.photo-frame img {
+  display: block;
+  width: 100%;
+  max-height: 530px;
+  object-fit: contain;
+  border-radius: 3px;
 }
 
-.final-section{
- background:linear-gradient(135deg,#f6e2e5,#fff9f3);
- text-align:center;
- padding:90px 20px;
+.surprise-photo h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--pink);
+  font-size: 32px;
+  margin-top: 30px;
 }
 
-.final-frame{
- width:min(78vw,390px);
- margin:32px auto 28px;
- background:white;
- padding:12px 12px 48px;
- box-shadow:0 20px 55px #54223824;
- transform:rotate(-2deg);
- position:relative;
+.surprise-photo p {
+  color: #d6b6c4;
+  font-size: 14px;
+  line-height: 2;
+  margin-top: 15px;
 }
 
-.final-frame img{
- width:100%;
- height:clamp(340px,90vw,470px);
- object-fit:cover;
- display:block;
+.surprise-heart {
+  position: fixed;
+  z-index: 999;
+  pointer-events: none;
+  bottom: -40px;
+  animation: surpriseHeart 3.5s ease-out forwards;
 }
 
-.final-frame .frame-caption{
- position:absolute;
- bottom:10px;
- left:0;
- right:0;
- font-family:"Great Vibes",cursive;
- font-size:29px;
- color:var(--berry);
+@keyframes surpriseHeart {
+  0% {
+    transform: translateY(0) scale(.3) rotate(0deg);
+    opacity: 0;
+  }
+  15% { opacity: 1; }
+  100% {
+    transform: translateY(-110vh) scale(1.8) rotate(360deg);
+    opacity: 0;
+  }
 }
 
-.final-copy{
- max-width:650px;
- margin:0 auto;
- color:#795c65;
- line-height:2;
- font-size:14px;
+/* FINAL */
+
+.final {
+  text-align: center;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at center, #67243d 0%, #190c14 60%, #10090e 100%);
 }
 
-.final-copy .script{
- font-family:"Great Vibes",cursive;
- font-size:43px;
- color:var(--berry);
- line-height:1.3;
- margin-top:24px;
+.final h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(50px, 12vw, 145px);
+  font-weight: 400;
+  line-height: 1;
 }
 
-.final-letter{
- display:none;
- max-width:650px;
- margin:28px auto 0;
- padding:28px;
- background:#fff;
- border:1px solid #efd8dc;
- border-radius:18px;
- line-height:2;
- color:#76525f;
- animation:rise .7s ease;
+.final h2 em {
+  display: block;
+  color: var(--pink);
 }
 
-.final-letter h3{
- font-size:31px;
- font-weight:500;
- color:var(--wine);
- margin:0 0 12px;
+.final p {
+  margin-top: 45px;
+  color: #e0c2ce;
+  letter-spacing: 2px;
+  font-size: 13px;
 }
 
-footer{
- text-align:center;
- padding:42px 20px;
- background:#542238;
- color:#f7e5e9;
+footer {
+  padding: 30px;
+  background: #10090e;
+  text-align: center;
+  color: #80616f;
+  font-size: 10px;
+  letter-spacing: 3px;
 }
 
-footer .script{
- font-family:"Great Vibes",cursive;
- font-size:34px;
+.reveal {
+  opacity: 0;
+  transform: translateY(65px);
 }
 
-footer small{
- display:block;
- margin-top:10px;
- font-size:9px;
- letter-spacing:.15em;
- color:#dfbdc7;
+.heart {
+  position: fixed;
+  bottom: -30px;
+  z-index: 5;
+  pointer-events: none;
+  animation: floatHeart 7s linear forwards;
 }
 
-.lightbox{
- display:none;
- position:fixed;
- inset:0;
- background:#1b0b12ed;
- z-index:60;
- align-items:center;
- justify-content:center;
- padding:20px;
+@keyframes floatHeart {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
 }
 
-.lightbox.open{display:flex}
+/* RESPONSIVE */
 
-.lightbox img{
- max-width:min(92vw,900px);
- max-height:85vh;
- object-fit:contain;
- border-radius:8px;
-}
+@media(max-width:750px) {
+  nav { padding: 20px 6%; }
+  .nav-right { gap: 10px; }
+  section { padding: 100px 7%; }
 
-.close{
- position:absolute;
- top:18px;
- right:22px;
- background:#ffffff20;
- color:#fff;
- border:1px solid #ffffff50;
- border-radius:50%;
- width:42px;
- height:42px;
- font-size:23px;
- cursor:pointer;
-}
+  .gallery-15 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
 
-.heart-float{
- position:fixed;
- bottom:-30px;
- z-index:4;
- pointer-events:none;
- animation:floatUp linear forwards;
-}
+  .gallery-15 .photo,
+  .gallery-15 .photo:nth-child(n) {
+    height: 260px;
+    margin-top: 0;
+  }
 
-@keyframes pulse{
- 50%{transform:scale(1.18)}
-}
+  .letter-card {
+    padding: 30px;
+    font-size: 16px;
+  }
 
-@keyframes twinkle{
- 50%{opacity:.3;transform:rotate(18deg) scale(.9)}
-}
+  .memory-number { font-size: 90px; }
 
-@keyframes floatUp{
- to{transform:translateY(-110vh) rotate(35deg);opacity:0}
-}
+  /* POETRY MOBILE LAYOUT */
+  .poetry-section,
+  .poetry-section.poetry-two {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    padding: 95px 7%;
+  }
 
-@keyframes rise{
- from{opacity:0;transform:translateY(18px)}
- to{opacity:1;transform:translateY(0)}
-}
+  .poetry-section.poetry-two .poetry-copy { order: 2; }
+  .poetry-section.poetry-two .poetry-image-wrap { order: 1; }
+
+  .poetry-image-wrap {
+    min-height: 0;
+    height: min(115vw, 520px);
+  }
 
-@media(max-width:760px){
- section{padding:65px 16px}
- .hero{padding:50px 15px}
- .polaroid{width:40vw;padding:7px 7px 29px}
- .polaroid img{height:clamp(170px,48vw,230px)}
- .polaroid span{font-size:18px}
- .photo-story{grid-template-columns:1fr;gap:25px}
- .photo-story.reverse .photo-stack{order:0}
- .story-copy{text-align:center;margin:auto}
- .photo-stack{width:min(88%,420px)}
- .photo-stack img{height:clamp(340px,105vw,470px)}
- .shayari{text-align:center}
- .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px;gap:12px}
- .gallery-item{padding:7px 7px 33px}
- .gallery-item .caption{font-size:18px}
- .message-grid{grid-template-columns:1fr}
- .final-frame{width:min(82vw,360px)}
+  .poetry-copy { max-width: 100%; }
+  .poetry-verse { font-size: 19px; }
 }
 
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{
-  scroll-behavior:auto!important;
-  animation-duration:.01ms!important;
-  animation-iteration-count:1!important;
-  transition:none!important;
- }
+@media(max-width:420px) {
+  .gallery-15 {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-15 .photo {
+    height: 350px !important;
+  }
+
+  .surprise-photo {
+    max-width: 340px;
+  }
+
+  .hero h1 {
+    font-size: 57px;
+  }
 }
+
 </style>
 </head>
 
 <body>
 
-<canvas id="confetti"></canvas>
+<!-- LOADING SCREEN -->
 
-<header class="hero">
- <div class="hero-inner">
-  <div class="eyebrow">A little surprise, made with all my heart</div>
+<div id="loader">
+  <div class="loader-heart">❤️</div>
+  <p>PREPARING SOMETHING SPECIAL</p>
+</div>
 
-  <h1>Happy Birthday,<br><em>Karishma</em> ♡</h1>
+<canvas id="particles"></canvas>
+<div class="noise"></div>
 
-  <p class="hero-sub">
-   If I could wrap up every reason I love you and give it to you today,
-   it still wouldn't be enough. So I made you a little place filled
-   with memories instead.
-  </p>
+<!-- NAVIGATION -->
 
-  <div class="hero-photos">
-   <div class="polaroid">
-    <img src="photo1.jpeg" alt="Karishma - beautiful portrait">
-    <span>Simply stunning</span>
-   </div>
+<nav>
+  <div class="logo">For Karishma ♡</div>
 
-   <div class="polaroid">
-    <img src="photo7.jpeg" alt="Karishma - birthday portrait">
-    <span>My favourite smile</span>
-   </div>
+  <div class="nav-right">
+    <span>MADE WITH LOVE</span>
+    <button class="music-btn" id="musicBtn">♫ MUSIC OFF</button>
+  </div>
+</nav>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+  <div class="eyebrow hero-reveal">
+    A LITTLE WORLD MADE FOR YOU
   </div>
 
-  <div class="hero-heart">♡</div>
+  <h1 class="hero-reveal">
+    Happy Birthday
+    <span>Karishma.</span>
+  </h1>
 
-  <button class="primary" onclick="beginJourney()">
-   Come, see our little story ✨
+  <p class="hero-sub hero-reveal">
+    Today, the world celebrates someone extraordinary.
+  </p>
+
+  <button class="enter-btn hero-reveal"
+    onclick="document.querySelector('#intro').scrollIntoView({behavior:'smooth'})">
+    ENTER YOUR LITTLE WORLD ♥
   </button>
 
-  <div class="scroll-note">
-   15 PHOTOS · A MILLION FEELINGS · JUST FOR YOU
+  <div class="scroll-indicator">
+    SCROLL TO EXPLORE
   </div>
- </div>
-</header>
-
-<!-- POETRY SECTION 1: PHOTO 6 -->
-
-<section class="chapter">
-
- <div class="section-head">
-  <div class="eyebrow">01 · The way I see you</div>
-  <h2>Beautiful in every little way</h2>
-  <p>
-   Not just in the pictures — in the little things you do,
-   the way you smile, and the warmth you bring wherever you go.
-  </p>
- </div>
-
- <div class="photo-story">
-
-  <div class="photo-stack">
-   <img src="photo6.jpeg" alt="Karishma smelling a beautiful flower">
-  </div>
-
-  <div class="story-copy">
-   <div class="number">A little poetry</div>
-
-   <h3>You make the world feel softer.</h3>
-
-   <p>
-    There's something about the way you notice tiny beautiful things.
-    I hope you always keep that gentle magic in you.
-    Just like this flower, you make every little moment feel special.
-   </p>
-
-   <div class="shayari">
-    तेरी सादगी में भी एक अलग सी बात है,<br>
-    जैसे हर फूल में छुपी कोई खूबसूरत सौगात है।<br>
-    तू मुस्कुरा दे तो मौसम भी महक उठे,<br>
-    तेरी हँसी के आगे हर खूबसूरती फीकी पड़ जाए।
-   </div>
-  </div>
-
- </div>
-
- <!-- POETRY SECTION 2: PHOTO 8 -->
-
- <div class="photo-story reverse">
-
-  <div class="photo-stack">
-   <img src="photo8.jpeg" alt="Karishma standing beside beautiful green leaves">
-  </div>
-
-  <div class="story-copy">
-   <div class="number">My favourite view</div>
-
-   <h3>Happiness looks a lot like you.</h3>
-
-   <p>
-    Some pictures don't need a pose or a perfect moment.
-    They just capture a little piece of what makes you, you.
-    And somehow, every little thing about you feels beautiful to me.
-   </p>
-
-   <div class="shayari">
-    फूल तो बहुत हैं इस गुलशन में मगर,<br>
-    तुम्हारी मुस्कुराहट जैसा कोई गुलाब नहीं।
-   </div>
-  </div>
-
- </div>
 
 </section>
 
-<!-- GALLERY -->
+<!-- INTRO -->
 
-<section class="gallery-section">
+<section class="intro" id="intro">
 
- <div class="section-head">
-  <div class="eyebrow">02 · Us, being us</div>
-  <h2>My favourite kind of together</h2>
-  <p>
-   Different days, different outfits, same favourite person.
-   These are the moments I wish I could press pause on.
+  <div class="small-label reveal">
+    01 — A SPECIAL DAY
+  </div>
+
+  <h2 class="reveal">
+    Some people make the world
+    <em>a little more beautiful.</em>
+  </h2>
+
+  <p class="reveal">
+    And then there's you, Karishma.
+    A beautiful soul, a beautiful smile,
+    and a person who deserves all the happiness
+    this universe can offer.
+    Today, this little corner of the internet
+    belongs entirely to you.
   </p>
- </div>
-
- <div class="gallery">
-
-  <div class="gallery-item tall">
-   <img src="photo2.jpeg" alt="A close, affectionate moment">
-   <div class="caption">A little world of our own</div>
-  </div>
-
-  <div class="gallery-item">
-   <img src="photo3.jpeg" alt="A day together">
-   <div class="caption">Right where I belong</div>
-  </div>
-
-  <div class="gallery-item wide">
-   <img src="photo4.jpeg" alt="A birthday celebration together">
-   <div class="caption">Celebrating you is my favourite</div>
-  </div>
-
-  <div class="gallery-item">
-   <img src="photo5.jpeg" alt="A portrait with colourful wings">
-   <div class="caption">My angel, always</div>
-  </div>
-
-  <div class="gallery-item tall">
-   <img src="photo11.jpeg" alt="A sweet moment together">
-   <div class="caption">The way you look at me</div>
-  </div>
-
-  <div class="gallery-item">
-   <img src="photo13.jpeg" alt="Sitting together on the steps">
-   <div class="caption">Every step, with you</div>
-  </div>
-
-  <div class="gallery-item">
-   <img src="photo14.jpeg" alt="A black and white couple portrait">
-   <div class="caption">A timeless kind of love</div>
-  </div>
-
- </div>
-
- <p class="gallery-note">
-  “I don't need a perfect day. I just need a little time with you.”
- </p>
 
 </section>
 
-<!-- MORE PHOTOS -->
+<!-- POETRY 1: IMAGE 6 LEFT, SHAYARI RIGHT -->
 
-<section class="chapter">
+<section class="poetry-section" id="poetry-one">
 
- <div class="section-head">
-  <div class="eyebrow">03 · The little details</div>
-  <h2>Every version of you</h2>
-  <p>
-   Every look, every smile, every candid second —
-   somehow you keep becoming my favourite.
-  </p>
- </div>
-
- <div class="photo-story">
-
-  <div class="photo-stack">
-   <img src="photo9.jpeg" alt="A beautiful candid garden portrait">
+  <div class="poetry-image-wrap poetry-img-left">
+    <img class="poetry-image"
+         src="image6.jpeg"
+         alt="Karishma smelling a flower"
+         loading="lazy">
   </div>
 
-  <div class="story-copy">
-   <div class="number">Caught in a moment</div>
-   <h3>Never stop being this lovely.</h3>
-   <p>
-    I hope you get to see yourself through my eyes at least once.
-    You'd understand why I find beauty in the smallest things about you.
-   </p>
-   <div class="tagline">
-    “You turn ordinary moments into the ones I remember.”
-   </div>
+  <div class="poetry-copy poetry-copy-right">
+
+    <div class="poetry-index">A little poetry — 01</div>
+
+    <h2>
+      Some beauty is found in the simplest <em>moments.</em>
+    </h2>
+
+    <div class="poetry-rule"></div>
+
+    <div class="poetry-verse">
+      तेरी सादगी में भी एक अलग सी बात है,<br>
+      जैसे हर फूल में छुपी कोई खूबसूरत सौगात है।<br>
+      तू मुस्कुरा दे तो मौसम भी महक उठे,<br>
+      तेरी हँसी के आगे हर खूबसूरती फीकी पड़ जाए।
+    </div>
+
+    <div class="poetry-rule"></div>
+
+    <p class="poetry-note">
+      Some moments don't need words. They become beautiful memories all by themselves.
+    </p>
+
   </div>
-
- </div>
-
- <div class="photo-story reverse">
-
-  <div class="photo-stack">
-   <img src="photo12.jpeg" alt="Holding roses and smiling">
-  </div>
-
-  <div class="story-copy">
-   <div class="number">A rose for my rose</div>
-   <h3>Flowers are lovely. You're lovelier.</h3>
-   <p>
-    If I could, I'd bring you flowers on every ordinary day —
-    not because it's an occasion, but because you deserve
-    little reminders that you're adored.
-   </p>
-   <div class="tagline">
-    “A thousand roses, and still none as lovely as you.”
-   </div>
-  </div>
-
- </div>
 
 </section>
 
-<!-- BIRTHDAY MEMORY -->
+<!-- POETRY 2: SHAYARI LEFT, IMAGE 8 RIGHT -->
 
-<section class="gallery-section">
+<section class="poetry-section poetry-two" id="poetry-two">
 
- <div class="section-head">
-  <div class="eyebrow">04 · Your special day</div>
-  <h2>More candles, more wishes, more joy</h2>
-  <p>
-   May every birthday bring you closer to the dreams
-   you keep quietly in your heart.
-  </p>
- </div>
+  <div class="poetry-copy poetry-copy-left">
 
- <div class="gallery" style="max-width:760px;grid-template-columns:repeat(2,1fr);grid-auto-rows:260px">
+    <div class="poetry-index">A little poetry — 02</div>
 
-  <div class="gallery-item" style="transform:rotate(-3deg)">
-   <img src="photo10.jpeg" alt="Holding a birthday cake">
-   <div class="caption">Make a wish, birthday girl</div>
+    <h2>
+      Among all the flowers, you are the <em>rarest.</em>
+    </h2>
+
+    <div class="poetry-rule"></div>
+
+    <div class="poetry-verse">
+      फूल तो बहुत हैं इस गुलशन में मगर,<br>
+      तुम्हारी मुस्कुराहट जैसा कोई गुलाब नहीं।
+    </div>
+
+    <div class="poetry-rule"></div>
+
+    <p class="poetry-note">
+      The prettiest thing in the frame is never the flower. It's the smile beside it.
+    </p>
+
   </div>
 
-  <div class="gallery-item" style="transform:rotate(3deg)">
-   <img src="photo7.jpeg" alt="Smiling birthday portrait">
-   <div class="caption">Your smile is the celebration</div>
+  <div class="poetry-image-wrap poetry-img-right">
+    <img class="poetry-image"
+         src="image8.jpeg"
+         alt="Karishma surrounded by greenery"
+         loading="lazy">
   </div>
-
- </div>
 
 </section>
 
-<!-- MESSAGES -->
+<!-- 14 PHOTO GALLERY -->
 
-<section class="words">
+<section class="gallery-section" id="gallery">
 
- <div class="section-head">
-  <div class="eyebrow">05 · From my heart</div>
-  <h2>A few things I hope you always know</h2>
-  <p>Not just birthday words. Little reminders for every ordinary day, too.</p>
- </div>
+  <div class="small-label reveal">
+    02 — LITTLE MOMENTS
+  </div>
 
- <div class="message-grid">
+  <h2 class="gallery-title reveal">
+    Memories that <em>feel like magic.</em>
+  </h2>
 
-  <article class="note">
-   <div class="icon">🏡</div>
-   <p>
-    In a world that moves way too fast, coming home to you
-    is still my favourite part of every single day.
-    Happy Birthday to my safe place, my best friend,
-    and the love of my life.
-   </p>
-   <small>My safe place</small>
-  </article>
+  <div class="gallery-15">
 
-  <article class="note">
-   <div class="icon">🌷</div>
-   <p>
-    Thank you for being my calm in the chaos,
-    my loudest cheerleader, and the best decision I ever made.
-    Another year of you making life more beautiful.
-   </p>
-   <small>My biggest blessing</small>
-  </article>
+    <div class="photo reveal">
+      <img src="image1.jpeg" alt="Memory 1">
+      <div class="photo-caption">Beautiful moments ♡</div>
+    </div>
 
-  <article class="note">
-   <div class="icon">💞</div>
-   <p>
-    I don't need a special occasion to remind me how lucky I am,
-    but today I get to celebrate my favourite human out loud.
-    Here's to loving you louder every year.
-   </p>
-   <small>My favourite human</small>
-  </article>
+    <div class="photo reveal">
+      <img src="image2.jpeg" alt="Memory 2">
+      <div class="photo-caption">Little happiness.</div>
+    </div>
 
-  <article class="note">
-   <div class="icon">♾️</div>
-   <p>
-    If I had to do life all over again,
-    I'd find you sooner just so I could love you longer.
-    I'd still choose you, in every lifetime.
-   </p>
-   <small>My forever</small>
-  </article>
+    <div class="photo reveal">
+      <img src="image3.jpeg" alt="Memory 3">
+      <div class="photo-caption">Forever memories.</div>
+    </div>
 
-  <article class="note">
-   <div class="icon">🌙</div>
-   <p>
-    You are my favourite notification,
-    my favourite conversation, and my favourite reason
-    to look forward to tomorrow.
-   </p>
-   <small>My favourite hello</small>
-  </article>
+    <div class="photo reveal">
+      <img src="image4.jpeg" alt="Memory 4">
+      <div class="photo-caption">A moment to remember.</div>
+    </div>
 
-  <article class="note">
-   <div class="icon">✨</div>
-   <p>
-    I hope life gives you a million reasons to smile.
-    And whenever it doesn't, I hope I'm always there
-    to remind you how loved you are.
-   </p>
-   <small>Always cheering for you</small>
-  </article>
+    <div class="photo reveal">
+      <img src="image5.jpeg" alt="Memory 5">
+      <div class="photo-caption">Simply magical.</div>
+    </div>
 
- </div>
+    <div class="photo reveal">
+      <img src="image6.jpeg" alt="Memory 6">
+      <div class="photo-caption">My favourite moments.</div>
+    </div>
+
+    <div class="photo reveal">
+      <img src="image7.jpeg" alt="Memory 7">
+      <div class="photo-caption">Little things, big feelings.</div>
+    </div>
+
+    <div class="photo reveal">
+      <img src="image8.jpeg" alt="Memory 8">
+      <div class="photo-caption">A little piece of happiness.</div>
+    </div>
+
+    <div class="photo reveal">
+      <img src="image9.jpeg" alt="Memory 9">
+      <div class="photo-caption">Beautifully unforgettable.</div>
+    </div>
+
+    <div class="photo reveal">
+      <img src="image10.jpeg" alt="Memory 10">
+      <div class="photo-caption">Moments like these.</div>
+    </div>
+
+    <div class="photo reveal">
+      <img src="image11.jpeg" alt="Memory 11">
+      <div class="photo-caption">Forever in my heart.</div>
+    </div>
+
+    <div class="photo reveal">
+      <img src="image12.jpeg" alt="Memory 12">
+      <div class="photo-caption">Pure happiness.</div>
+    </div>
+
+    <div class="photo reveal">
+      <img src="image13.jpeg" alt="Memory 13">
+      <div class="photo-caption">A beautiful memory.</div>
+    </div>
+
+    <div class="photo reveal">
+      <img src="image14.jpeg" alt="Memory 14">
+      <div class="photo-caption">More reasons to smile.</div>
+    </div>
+
+  </div>
 
 </section>
 
-<!-- FINAL SURPRISE: PHOTO 15 -->
+<!-- SPECIAL MESSAGE -->
 
-<section class="final-section">
+<section class="memories">
 
- <div class="eyebrow">06 · And if I had one more thing to say</div>
-
- <h2>In every lifetime, still you.</h2>
-
- <div class="final-frame">
-  <img src="photo15.jpeg" alt="A loving moment together">
-  <div class="frame-caption">
-   My today, my tomorrow, my always ♡
+  <div class="small-label reveal">
+    03 — A REMINDER
   </div>
- </div>
 
- <div class="final-copy">
-  <p>
-   Out of all the people in this world, somehow I got lucky enough
-   to find you. If I had to choose all over again, in every story
-   and every lifetime, I'd still look for you.
+  <h2 class="reveal">
+    You are <em>special.</em>
+  </h2>
+
+  <p class="memory-text reveal">
+    Never stop smiling. Never stop dreaming.
+    Never let the world take away the beautiful
+    things that make you who you are.
+    You deserve unexpected happiness,
+    endless laughter, beautiful adventures
+    and everything your heart wishes for.
+
+    <br><br>
+
+    May this new chapter of your life
+    be even more beautiful than the last.
   </p>
 
-  <p>
-   May this year be gentle with your heart, generous with your dreams,
-   and full of moments that make you smile that beautiful smile.
+  <div class="memory-number">♡</div>
+
+</section>
+
+<!-- BIRTHDAY LETTER -->
+
+<section class="letter">
+
+  <div class="small-label reveal">
+    04 — WORDS FROM THE HEART
+  </div>
+
+  <h2 class="reveal">
+    A little letter for you.
+  </h2>
+
+  <div class="letter-card reveal">
+
+    Dear Karishma,
+
+    <br><br>
+
+    On your special day, I just want to remind you
+    how precious you are. I hope life surprises you
+    with beautiful moments, gives you reasons to
+    smile every single day, and brings you closer
+    to every dream you've ever had.
+
+    <br><br>
+
+    Keep being your wonderful self.
+    Keep shining, keep laughing, and keep making
+    beautiful memories.
+
+    <br><br>
+
+    You deserve the happiest birthday
+    and the most amazing year ahead.
+
+    <span class="signature">
+      With lots of love ❤️
+    </span>
+
+  </div>
+
+</section>
+
+<!-- SECRET GIFT BOX -->
+
+<section class="gift-section" id="surprise">
+
+  <div class="small-label reveal">
+    05 — A SECRET FOR YOU
+  </div>
+
+  <h2 class="reveal">
+    I saved something special...
+  </h2>
+
+  <p class="surprise-subtitle">
+    A little surprise, made just for you.
   </p>
 
-  <div class="script">
-   Happy Birthday, my love. I choose you. Always. ❤️
-  </div>
- </div>
+  <div class="gift-container" id="giftContainer">
 
- <button class="primary" style="margin-top:25px" onclick="openLetter()">
-  Open my last little note 💌
- </button>
+    <div class="gift" id="gift"
+         role="button"
+         tabindex="0"
+         aria-label="Open your birthday surprise">
+      🎁
+    </div>
 
- <div class="final-letter" id="letter">
+    <div class="gift-glow"></div>
 
-  <h3>My Forever Person</h3>
-
-  I may not be able to promise you a perfect life,
-  but I promise to keep choosing you, supporting you,
-  laughing with you, and loving you through every version of life.
-
-  <br><br>
-
-  I want to celebrate not just your birthdays,
-  but every little achievement, every random smile,
-  every silly moment, and every dream you chase.
-
-  <br><br>
-
-  Thank you for being YOU. You are my safe place,
-  my favourite person, and one of the best parts of my life.
-
-  <br><br>
-
-  Happy Birthday, my girl. I love you endlessly.
-
-  <div class="script" style="font-size:32px;color:#873d5b;margin-top:14px">
-   Forever yours…
   </div>
 
- </div>
+  <p class="gift-instruction" id="giftInstruction">
+    TAP THE GIFT TO OPEN YOUR SURPRISE ❤️
+  </p>
+
+  <!-- IMAGE 15 IS ONLY FOR THE SURPRISE -->
+
+  <div class="surprise-photo" id="surprisePhoto">
+
+    <div class="photo-frame">
+      <img src="image15.jpeg" alt="A special memory of Karishma">
+    </div>
+
+    <h3>My favourite surprise ❤️</h3>
+
+    <p>
+      Out of all the beautiful pictures in this world,
+      this one deserves a special place.
+
+      <br><br>
+
+      Happy Birthday, Karishma!
+      You deserve all the happiness in the world.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FINAL CELEBRATION -->
+
+<section class="final">
+
+  <div class="small-label reveal">
+    06 — THE BEGINNING OF ANOTHER BEAUTIFUL YEAR
+  </div>
+
+  <h2 class="reveal">
+    Happy Birthday
+    <em>Karishma ❤️</em>
+  </h2>
+
+  <p class="reveal">
+    MAY ALL YOUR WISHES FIND THEIR WAY TO YOU.
+  </p>
+
+  <p class="reveal" style="margin-top:70px">
+    MADE WITH ALL MY HEART ♡
+  </p>
 
 </section>
 
 <footer>
- <div class="script">Made with all my love, just for you ♡</div>
- <small>15 PHOTOS · A MILLION FEELINGS · ALWAYS YOU</small>
+  A LITTLE WEBSITE. A LOT OF LOVE. ♡
 </footer>
 
-<!-- IMAGE LIGHTBOX -->
-
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
- <button class="close" aria-label="Close photo">×</button>
- <img id="lightboxImage" src="" alt="Expanded memory" onclick="event.stopPropagation()">
-</div>
-
 <script>
-const canvas=document.getElementById('confetti');
-const ctx=canvas.getContext('2d');
 
-let bits=[];
-let running=false;
+/* REGISTER GSAP */
 
-function resize(){
- canvas.width=innerWidth*devicePixelRatio;
- canvas.height=innerHeight*devicePixelRatio;
- ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
-}
+gsap.registerPlugin(ScrollTrigger);
 
-resize();
-addEventListener('resize',resize);
 
-function burst(n=180){
+/* LOADER */
 
- const colors=['#f4c4cf','#c47b91','#e6bd7a','#fff7ed','#9c4665'];
+window.addEventListener('load', () => {
 
- for(let i=0;i<n;i++){
+  gsap.to("#loader", {
+    opacity: 0,
+    duration: 1,
+    delay: .7,
 
-  bits.push({
-   x:innerWidth/2+(Math.random()-.5)*180,
-   y:innerHeight*.25+(Math.random()-.5)*80,
-   vx:(Math.random()-.5)*8,
-   vy:Math.random()*-8-2,
-   g:.13,
-   size:Math.random()*7+3,
-   rot:Math.random()*6,
-   vr:(Math.random()-.5)*.2,
-   color:colors[Math.floor(Math.random()*colors.length)],
-   life:160
+    onComplete: () => {
+
+      document.getElementById("loader").style.display = "none";
+
+      gsap.from(".hero-reveal", {
+        y: 60,
+        opacity: 0,
+        duration: 1.3,
+        stagger: .2,
+        ease: "power4.out"
+      });
+
+    }
   });
 
- }
+});
 
- if(!running){
-  running=true;
-  draw();
- }
 
-}
+/* SMOOTH SCROLL */
 
-function draw(){
+if (typeof Lenis !== "undefined") {
 
- ctx.clearRect(0,0,innerWidth,innerHeight);
+  const lenis = new Lenis({
+    duration: 1.2,
+    smoothWheel: true
+  });
 
- bits=bits.filter(b=>b.life-->0&&b.y<innerHeight+30);
+  lenis.on('scroll', ScrollTrigger.update);
 
- bits.forEach(b=>{
+  gsap.ticker.add((time) => {
+    lenis.raf(time * 1000);
+  });
 
-  b.vy+=b.g;
-  b.x+=b.vx;
-  b.y+=b.vy;
-  b.rot+=b.vr;
-
-  ctx.save();
-  ctx.translate(b.x,b.y);
-  ctx.rotate(b.rot);
-  ctx.fillStyle=b.color;
-  ctx.fillRect(-b.size/2,-b.size/2,b.size,b.size*.65);
-  ctx.restore();
-
- });
-
- if(bits.length){
-  requestAnimationFrame(draw);
- }else{
-  running=false;
- }
+  gsap.ticker.lagSmoothing(0);
 
 }
 
-function beginJourney(){
- burst(260);
- document.querySelector('.chapter').scrollIntoView({behavior:'smooth'});
-}
 
-function openLetter(){
+/* SCROLL REVEALS */
 
- const el=document.getElementById('letter');
+gsap.utils.toArray(".reveal").forEach((element) => {
 
- el.style.display='block';
+  gsap.fromTo(element,
 
- burst(220);
+    {
+      opacity: 0,
+      y: 70
+    },
 
- el.scrollIntoView({
-  behavior:'smooth',
-  block:'center'
- });
+    {
+      opacity: 1,
+      y: 0,
+      duration: 1.2,
+      ease: "power3.out",
 
-}
+      scrollTrigger: {
+        trigger: element,
+        start: "top 88%",
+        toggleActions: "play none none reverse"
+      }
 
-document.querySelectorAll('.gallery-item img').forEach(img=>{
+    }
 
- img.addEventListener('click',()=>{
-
-  document.getElementById('lightboxImage').src=img.src;
-
-  document.getElementById('lightbox').classList.add('open');
-
- });
+  );
 
 });
 
-function closeLightbox(){
- document.getElementById('lightbox').classList.remove('open');
-}
 
-addEventListener('keydown',e=>{
- if(e.key==='Escape')closeLightbox();
+/* GALLERY PHOTO PARALLAX */
+
+gsap.utils.toArray(".photo img").forEach((img) => {
+
+  gsap.fromTo(img,
+
+    { scale: 1.25 },
+
+    {
+      scale: 1,
+      ease: "none",
+
+      scrollTrigger: {
+        trigger: img,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: 1
+      }
+    }
+
+  );
+
 });
 
-function floatingHeart(){
 
- const el=document.createElement('span');
+/* POETRY SECTION 1:
+   IMAGE ENTERS FROM LEFT
+   SHAYARI ENTERS FROM RIGHT
+*/
 
- el.className='heart-float';
+gsap.fromTo(".poetry-img-left",
 
- el.textContent=['♡','♥','✦','💕'][Math.floor(Math.random()*4)];
+  {
+    x: -150,
+    opacity: 0,
+    rotate: -2
+  },
 
- el.style.left=Math.random()*100+'vw';
+  {
+    x: 0,
+    opacity: 1,
+    rotate: 0,
+    duration: 1.35,
+    ease: "power3.out",
 
- el.style.fontSize=(14+Math.random()*18)+'px';
+    scrollTrigger: {
+      trigger: "#poetry-one",
+      start: "top 72%",
+      once: true
+    }
 
- el.style.color=['#c47b91','#d7a3a9','#c99b62'][Math.floor(Math.random()*3)];
+  }
 
- el.style.animationDuration=(6+Math.random()*5)+'s';
+);
 
- document.body.appendChild(el);
+gsap.fromTo(".poetry-copy-right",
 
- setTimeout(()=>el.remove(),11500);
+  {
+    x: 130,
+    opacity: 0
+  },
+
+  {
+    x: 0,
+    opacity: 1,
+    duration: 1.25,
+    delay: .12,
+    ease: "power3.out",
+
+    scrollTrigger: {
+      trigger: "#poetry-one",
+      start: "top 72%",
+      once: true
+    }
+
+  }
+
+);
+
+
+/* POETRY SECTION 2:
+   SHAYARI ENTERS FROM LEFT
+   IMAGE ENTERS FROM RIGHT
+*/
+
+gsap.fromTo(".poetry-copy-left",
+
+  {
+    x: -130,
+    opacity: 0
+  },
+
+  {
+    x: 0,
+    opacity: 1,
+    duration: 1.25,
+    ease: "power3.out",
+
+    scrollTrigger: {
+      trigger: "#poetry-two",
+      start: "top 72%",
+      once: true
+    }
+
+  }
+
+);
+
+gsap.fromTo(".poetry-img-right",
+
+  {
+    x: 150,
+    opacity: 0,
+    rotate: 2
+  },
+
+  {
+    x: 0,
+    opacity: 1,
+    rotate: 0,
+    duration: 1.35,
+    delay: .12,
+    ease: "power3.out",
+
+    scrollTrigger: {
+      trigger: "#poetry-two",
+      start: "top 72%",
+      once: true
+    }
+
+  }
+
+);
+
+
+/* POETRY IMAGE PARALLAX */
+
+gsap.utils.toArray(".poetry-image").forEach((img) => {
+
+  gsap.fromTo(img,
+
+    {
+      scale: 1.18
+    },
+
+    {
+      scale: 1,
+      ease: "none",
+
+      scrollTrigger: {
+        trigger: img.closest(".poetry-section"),
+        start: "top bottom",
+        end: "bottom top",
+        scrub: 1
+      }
+
+    }
+
+  );
+
+});
+
+
+/* FLOATING HEARTS */
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+
+  heart.innerHTML = [
+    "❤️", "💗", "💕", "✨"
+  ][Math.floor(Math.random() * 4)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  heart.style.fontSize =
+    (12 + Math.random() * 20) + "px";
+
+  heart.style.animationDuration =
+    (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
 
 }
 
-setInterval(floatingHeart,1000);
+setInterval(createHeart, 1000);
+
+
+/* SECRET GIFT SURPRISE */
+
+let opened = false;
+
+document.getElementById("gift").addEventListener("click", () => {
+
+  if (opened) return;
+
+  opened = true;
+
+  const gift = document.getElementById("gift");
+
+  const photo = document.getElementById("surprisePhoto");
+
+  const instruction = document.getElementById("giftInstruction");
+
+
+  instruction.innerHTML =
+    "A LITTLE SURPRISE FOR YOU ❤️";
+
+
+  /* GIFT SHAKE */
+
+  gsap.to(gift, {
+
+    rotation: 20,
+    scale: 1.3,
+    duration: .12,
+    repeat: 5,
+    yoyo: true,
+
+    onComplete: () => {
+
+
+      /* GIFT DISAPPEARS */
+
+      gsap.to(gift, {
+
+        scale: 0,
+        rotation: 360,
+        opacity: 0,
+        duration: .5,
+
+        onComplete: () => {
+
+          gift.style.display = "none";
+
+
+          /* REVEAL IMAGE 15 */
+
+          photo.style.display = "block";
+
+          gsap.to(photo, {
+
+            opacity: 1,
+            scale: 1,
+            rotation: 0,
+            duration: 1.4,
+            ease: "elastic.out(1, .65)"
+
+          });
+
+
+          /* MASSIVE HEART EXPLOSION */
+
+          launchLoveHearts(180);
+
+
+          /* CONFETTI */
+
+          launchConfetti();
+
+        }
+
+      });
+
+    }
+
+  });
+
+});
+
+
+/* GIFT KEYBOARD SUPPORT */
+
+document.getElementById("gift").addEventListener("keydown", (event) => {
+
+  if (event.key === "Enter" || event.key === " ") {
+
+    event.preventDefault();
+    document.getElementById("gift").click();
+
+  }
+
+});
+
+
+/* LOVE HEART EXPLOSION */
+
+function launchLoveHearts(amount) {
+
+  const hearts = [
+    "❤️", "💗", "💖", "💕",
+    "💘", "💝", "✨", "🌸"
+  ];
+
+  for(let i = 0; i < amount; i++) {
+
+    const heart = document.createElement("div");
+
+    heart.className = "surprise-heart";
+
+    heart.innerHTML =
+      hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left =
+      Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+      (15 + Math.random() * 35) + "px";
+
+    heart.style.animationDuration =
+      (2.5 + Math.random() * 2) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+
+  }
+
+}
+
+
+/* CONFETTI */
+
+function launchConfetti() {
+
+  const symbols = [
+    "❤️", "✨", "💗", "🌸", "💕", "🎉"
+  ];
+
+  for(let i = 0; i < 70; i++) {
+
+    const item = document.createElement("div");
+
+    item.innerHTML =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    item.style.position = "fixed";
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.top = "-30px";
+    item.style.fontSize =
+      (15 + Math.random() * 20) + "px";
+
+    item.style.zIndex = 999;
+    item.style.pointerEvents = "none";
+
+    document.body.appendChild(item);
+
+    gsap.to(item, {
+
+      y: window.innerHeight + 100,
+      x: (Math.random() - .5) * 400,
+      rotation: Math.random() * 720,
+      duration: 3 + Math.random() * 3,
+      ease: "none",
+
+      onComplete: () => item.remove()
+
+    });
+
+  }
+
+}
+
+
+/* MUSIC PLAYER */
+
+const music = document.getElementById("music");
+
+const musicBtn = document.getElementById("musicBtn");
+
+musicBtn.addEventListener("click", async () => {
+
+  if (music.paused) {
+
+    try {
+
+      await music.play();
+
+      musicBtn.innerHTML = "♫ MUSIC ON";
+
+    } catch (error) {
+
+      alert("Please add your music.mp3 file in the same folder.");
+
+    }
+
+  } else {
+
+    music.pause();
+
+    musicBtn.innerHTML = "♫ MUSIC OFF";
+
+  }
+
+});
+
+
+/* BACKGROUND PARTICLES */
+
+const canvas = document.getElementById("particles");
+
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+
+function resizeCanvas() {
+
+  canvas.width = window.innerWidth;
+
+  canvas.height = window.innerHeight;
+
+}
+
+
+window.addEventListener("resize", resizeCanvas);
+
+resizeCanvas();
+
+
+for(let i = 0; i < 60; i++) {
+
+  particles.push({
+
+    x: Math.random() * canvas.width,
+
+    y: Math.random() * canvas.height,
+
+    size: Math.random() * 2 + 1,
+
+    speed: Math.random() * .5 + .15,
+
+    alpha: Math.random()
+
+  });
+
+}
+
+
+function animateParticles() {
+
+  ctx.clearRect(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+  particles.forEach(p => {
+
+    p.y -= p.speed;
+
+    if(p.y < 0) {
+
+      p.y = canvas.height;
+
+      p.x = Math.random() * canvas.width;
+
+    }
+
+    ctx.beginPath();
+
+    ctx.arc(
+      p.x,
+      p.y,
+      p.size,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fillStyle =
+      `rgba(255,190,215,${p.alpha})`;
+
+    ctx.fill();
+
+  });
+
+  requestAnimationFrame(animateParticles);
+
+}
+
+animateParticles();
+
 </script>
 
 </body>
