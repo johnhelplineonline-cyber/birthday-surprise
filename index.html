@@ -1,573 +1,3 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Karishma ❤️</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-
-<style>
-:root {
-  --bg: #10090e;
-  --pink: #f5a9bd;
-  --white: #fff5f5;
-  --muted: #bda9b1;
-  --red: #b52b55;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html { scroll-behavior: auto; }
-
-body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: 'DM Sans', sans-serif;
-  overflow-x: hidden;
-}
-
-::selection {
-  background: var(--pink);
-  color: #160810;
-}
-
-#loader {
-  position: fixed;
-  inset: 0;
-  background: #10090e;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.loader-heart {
-  font-size: 45px;
-  animation: heartbeat 1s infinite;
-}
-
-#loader p {
-  letter-spacing: 5px;
-  font-size: 10px;
-  color: var(--pink);
-}
-
-@keyframes heartbeat {
-  50% { transform: scale(1.3); }
-}
-
-canvas {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.noise {
-  position: fixed;
-  inset: 0;
-  opacity: .035;
-  pointer-events: none;
-  z-index: 10;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
-}
-
-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 100;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 28px 7%;
-}
-
-.logo {
-  font-family: 'Playfair Display', serif;
-  color: var(--pink);
-  font-size: 23px;
-  font-style: italic;
-}
-
-.nav-right {
-  display: flex;
-  gap: 25px;
-  align-items: center;
-  font-size: 11px;
-  letter-spacing: 2px;
-  color: var(--muted);
-}
-
-.music-btn {
-  border: 1px solid #704353;
-  padding: 10px 16px;
-  border-radius: 30px;
-  color: var(--pink);
-  background: transparent;
-  cursor: pointer;
-}
-
-section {
-  position: relative;
-  min-height: 100vh;
-  padding: 120px 8%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-/* HERO */
-
-.hero {
-  min-height: 100vh;
-  text-align: center;
-  align-items: center;
-  overflow: hidden;
-  padding-top: 140px;
-  background:
-    radial-gradient(ellipse at 50% 55%, #552037 0%, #24101d 35%, #10090e 75%);
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  border: 1px solid #eaa1b322;
-  box-shadow: 0 0 100px #c54c7530;
-  animation: pulse 5s infinite alternate;
-  pointer-events: none;
-}
-
-@keyframes pulse {
-  to { transform: scale(1.4); opacity: .2; }
-}
-
-.eyebrow {
-  font-size: 11px;
-  letter-spacing: 6px;
-  color: var(--pink);
-  text-transform: uppercase;
-  position: relative;
-  z-index: 3;
-}
-
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(48px, 9vw, 110px);
-  line-height: .95;
-  font-weight: 400;
-  position: relative;
-  z-index: 3;
-  margin: 30px 0;
-}
-
-.hero h1 span {
-  display: block;
-  color: var(--pink);
-  font-style: italic;
-}
-
-/* CIRCULAR HERO PHOTO */
-
-.hero-photo-wrap {
-  position: relative;
-  width: 230px;
-  height: 230px;
-  margin: 28px auto 10px;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-}
-
-.hero-photo-ring {
-  position: absolute;
-  inset: -12px;
-  border: 1px solid #f5a9bd99;
-  border-radius: 50%;
-  box-shadow: 0 0 35px #f5a9bd55, inset 0 0 25px #f5a9bd22;
-  animation: ringRotate 12s linear infinite;
-}
-
-.hero-photo-ring::before,
-.hero-photo-ring::after {
-  content: "✦";
-  position: absolute;
-  color: var(--pink);
-  font-size: 18px;
-}
-
-.hero-photo-ring::before {
-  top: 10%;
-  right: 12%;
-}
-
-.hero-photo-ring::after {
-  bottom: 10%;
-  left: 12%;
-}
-
-@keyframes ringRotate {
-  to { transform: rotate(360deg); }
-}
-
-.hero-photo {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 5px solid #f5a9bd;
-  box-shadow: 0 0 45px #f5a9bd66;
-  background: #321925;
-}
-
-.hero-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.hero-sub {
-  color: #d7bdc7;
-  font-size: 14px;
-  letter-spacing: 2px;
-  position: relative;
-  z-index: 3;
-  margin-top: 15px;
-}
-
-.enter-btn {
-  position: relative;
-  z-index: 3;
-  margin-top: 35px;
-  padding: 17px 35px;
-  border: 1px solid var(--pink);
-  border-radius: 50px;
-  background: transparent;
-  color: white;
-  letter-spacing: 2px;
-  font-size: 11px;
-  cursor: pointer;
-  transition: .4s;
-}
-
-.enter-btn:hover {
-  background: var(--pink);
-  color: #180a11;
-  transform: scale(1.08);
-}
-
-.scroll-indicator {
-  position: absolute;
-  bottom: 35px;
-  font-size: 9px;
-  letter-spacing: 4px;
-  color: #cbaab8;
-}
-
-.scroll-indicator::after {
-  content: "";
-  display: block;
-  width: 1px;
-  height: 40px;
-  background: var(--pink);
-  margin: 15px auto 0;
-  animation: scrollline 1.5s infinite;
-}
-
-@keyframes scrollline {
-  from { transform: scaleY(0); transform-origin: top; }
-  to { transform: scaleY(1); transform-origin: top; }
-}
-
-/* INTRO */
-
-.intro {
-  text-align: center;
-  align-items: center;
-  background: #160c13;
-}
-
-.small-label {
-  color: var(--pink);
-  font-size: 10px;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  margin-bottom: 35px;
-}
-
-.intro h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(40px, 7vw, 85px);
-  font-weight: 400;
-  line-height: 1.2;
-  max-width: 950px;
-}
-
-.intro h2 em { color: var(--pink); }
-
-.intro p {
-  max-width: 530px;
-  line-height: 2;
-  color: var(--muted);
-  margin-top: 35px;
-  font-size: 14px;
-}
-
-/* ANIMATED PHOTO COLLAGE */
-
-.gallery-section {
-  background: #10090e;
-  overflow: hidden;
-}
-
-.gallery-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(45px, 7vw, 90px);
-  font-weight: 400;
-  margin-bottom: 75px;
-}
-
-.gallery-title em { color: var(--pink); }
-
-.gallery-15 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 65px 35px;
-  align-items: center;
-  padding: 25px 10px 70px;
-}
-
-.photo {
-  position: relative;
-  height: 390px;
-  padding: 12px 12px 58px;
-  background: #f9e9ec;
-  border-radius: 5px;
-  overflow: visible;
-  box-shadow: 0 15px 40px #00000070;
-  transform: rotate(var(--tilt, 0deg));
-  transition:
-    transform .6s cubic-bezier(.2,.8,.2,1),
-    box-shadow .6s ease;
-  animation: photoFloat 5s ease-in-out infinite;
-}
-
-.photo:nth-child(6n+1) { --tilt: -5deg; }
-.photo:nth-child(6n+2) { --tilt: 4deg; }
-.photo:nth-child(6n+3) { --tilt: -3deg; }
-.photo:nth-child(6n+4) { --tilt: 5deg; }
-.photo:nth-child(6n+5) { --tilt: -4deg; }
-.photo:nth-child(6n) { --tilt: 3deg; }
-
-.photo:nth-child(even) {
-  animation-delay: -2s;
-}
-
-.photo:hover {
-  transform: rotate(0deg) scale(1.07) translateY(-12px);
-  box-shadow: 0 30px 65px #000000aa;
-  z-index: 10;
-  animation-play-state: paused;
-}
-
-.photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 2px;
-  transition: transform .7s ease;
-}
-
-.photo:hover img {
-  transform: scale(1.025);
-}
-
-.photo-caption {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 58px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #482333;
-  background: #f9e9ec;
-  font-family: 'Playfair Display', serif;
-  font-size: 19px;
-  text-align: center;
-}
-
-@keyframes photoFloat {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -9px; }
-}
-
-/* POETRY SECTIONS */
-
-.love-story {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 80px;
-  padding: 120px 10%;
-  background:
-    radial-gradient(ellipse at 50% 55%, #552037 0%, #24101d 35%, #10090e 75%);
-  position: relative;
-  overflow: hidden;
-}
-
-.story-image {
-  position: relative;
-  z-index: 2;
-}
-
-.story-image-frame {
-  position: relative;
-  width: 100%;
-  max-width: 430px;
-  height: 520px;
-  padding: 0;
-  border-radius: 12px;
-  overflow: hidden;
-  background: transparent;
-  border: 1px solid #eaa1b355;
-  box-shadow: 0 20px 70px #00000070, 0 0 45px #c54c7530;
-}
-
-.story-image-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  background: transparent;
-}
-
-.story-image-back {
-  position: absolute;
-  inset: 15px -15px -15px 15px;
-  border: 1px solid #eaa1b333;
-  border-radius: 12px;
-  background: #24101d;
-  z-index: -1;
-}
-
-.story-content {
-  position: relative;
-  z-index: 2;
-}
-
-.story-content .small-label {
-  margin-bottom: 25px;
-}
-
-.story-content h2 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 400;
-  font-size: clamp(35px, 5vw, 65px);
-  line-height: 1.2;
-  color: var(--white);
-}
-
-.story-content h2 em {
-  color: var(--pink);
-}
-
-.story-content p {
-  color: #d3bdc6;
-  font-size: 15px;
-  line-height: 2.1;
-  margin-top: 25px;
-}
-
-.story-quote {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 22px !important;
-  color: var(--pink) !important;
-  border-left: 2px solid var(--pink);
-  padding-left: 20px;
-  margin-top: 30px !important;
-}
-
-.story-decor {
-  position: absolute;
-  color: #f5a9bd55;
-  font-size: 28px;
-  animation: floatDecor 5s ease-in-out infinite;
-}
-
-.story-decor.one { top: 15%; left: 8%; }
-.story-decor.two { bottom: 18%; right: 9%; animation-delay: 1s; }
-.story-decor.three { top: 30%; right: 15%; animation-delay: 2s; }
-
-@keyframes floatDecor {
-  50% { transform: translateY(-20px) rotate(15deg); }
-}
-
-/* MEMORIES */
-
-.memories {
-  background: #21101a;
-  text-align: center;
-  align-items: center;
-}
-
-.memories h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(45px, 8vw, 100px);
-  font-weight: 400;
-}
-
-.memories h2 em { color: var(--pink); }
-
-.memory-text {
-  margin-top: 40px;
-  font-size: 15px;
-  line-height: 2.2;
-  max-width: 650px;
-  color: #d3bdc6;
-}
-
-.memory-number {
-  font-family: 'Playfair Display', serif;
-  font-size: 150px;
-  color: #f5a9bd18;
-  margin-top: 40px;
-}
-
-/* LETTER */
-
-.letter {
-  background: #f2dce1;
-  color: #321421;
-  text-align: center;
-  align-items: center;
-}
-
-.letter .small-label { color: #a33a5c; }
-
-.letter h2 {
   font-family: 'Playfair Display', serif;
   font-size: clamp(45px, 8vw, 85px);
   font-weight: 400;
@@ -858,7 +288,7 @@ footer {
 <!-- NAVIGATION -->
 
 <nav>
-  <div class="logo">For Karishma ♡</div>
+  <div class="logo">For Kareena ♡</div>
 
   <div class="nav-right">
     <span>MADE WITH LOVE</span>
@@ -881,13 +311,13 @@ footer {
   <div class="hero-photo-wrap hero-reveal">
     <div class="hero-photo-ring"></div>
     <div class="hero-photo">
-      <img src="photo1.jpeg" alt="Karishma">
+      <img src="photo1.jpeg" alt="Kareena">
     </div>
   </div>
 
   <h1 class="hero-reveal">
     Happy Birthday
-    <span>Karishma.</span>
+    <span>Kareena.</span>
   </h1>
 
   <p class="hero-sub hero-reveal">
@@ -919,7 +349,7 @@ footer {
   </h2>
 
   <p class="reveal">
-    And then there's you, Karishma.
+    And then there's you, Kareena.
     A beautiful soul, a beautiful smile,
     and a person who deserves all the happiness
     this universe can offer.
@@ -1033,7 +463,7 @@ footer {
   <div class="story-image reveal">
     <div class="story-image-back"></div>
     <div class="story-image-frame">
-      <img src="photo6.jpeg" alt="Karishma">
+      <img src="photo6.jpeg" alt="Kareena">
     </div>
   </div>
 
@@ -1101,12 +531,11 @@ footer {
   <div class="story-image reveal">
     <div class="story-image-back"></div>
     <div class="story-image-frame">
-      <img src="photo8.jpeg" alt="Karishma">
+      <img src="photo8.jpeg" alt="Kareena">
     </div>
   </div>
 
 </section>
-
 <!-- SPECIAL MESSAGE -->
 
 <section class="memories">
@@ -1151,7 +580,7 @@ footer {
 
   <div class="letter-card reveal">
 
-    Dear Karishma,
+    Dear Kareena,
 
     <br><br>
 
@@ -1213,7 +642,7 @@ footer {
   <div class="surprise-photo" id="surprisePhoto">
 
     <div class="photo-frame">
-      <img src="photo15.jpeg" alt="A special memory of Karishma">
+      <img src="photo16.jpeg" alt="A special memory of Kareena">
     </div>
 
     <h3>My favourite surprise ❤️</h3>
@@ -1224,7 +653,7 @@ footer {
 
       <br><br>
 
-      Happy Birthday, Karishma!
+      Happy Birthday, Kareena!
       You deserve all the happiness in the world.
     </p>
 
@@ -1242,7 +671,7 @@ footer {
 
   <h2 class="reveal">
     Happy Birthday
-    <em>Karishma ❤️</em>
+    <em>Kareena ❤️</em>
   </h2>
 
   <p class="reveal">
